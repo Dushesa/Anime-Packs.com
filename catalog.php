@@ -1,0 +1,184 @@
+<?php include "db-conect.php";
+
+	$result = mysqli_query($induction,"SELECT * FROM mmc ORDER BY id DESC");
+
+?>
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Catalog</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+	<style>
+		#catalog{
+    		display: grid;
+    		grid-gap: 10px;
+    		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+		}
+		#card{
+			background-color: #dddddd;
+			border-radius:11px;
+    		box-shadow: 0px 0px 5px #808080;
+		}
+		#previev img{
+			object-fit: cover;
+            width: 100%;
+            height: 100%;
+            display: block;
+            position: absolute;
+            margin: 0;
+            top: 0;
+            left: 0;
+			border-radius:10px;
+		}
+		#previev {
+            position: relative;
+            padding-top: 56.25%;
+		}
+		#description{
+			color: #444444;
+			padding: 5px;
+			padding-bottom:10px;
+		}
+		#description a{
+			color: #444444;
+		}
+		#name{
+    		font-size: 125%; 
+   			font-weight:bold;
+		}
+		#type{
+			text-align:center;
+		}
+		#stats{
+			text-align:center;
+		}
+		#vievs::before{
+			font-weight:bold;
+			content: "👁";
+		}
+		#downloads::before{
+			font-weight:bold;
+			content: "⭳";
+		}
+		#franchise{
+			font-weight:bold;
+			text-align:right;
+		}
+		#menu{
+			padding-right:20px;
+			padding-bottom:20px;
+		}
+		#menu form{
+			width:100%;
+			border:none;
+			border-radius:15px;
+			background-color:#dddddd;
+			font-size:125%;
+		}
+		#search input{
+			width:100%;
+			border:none;
+			border-radius:15px;
+			background-color:#dddddd;
+			font-size:125%;
+			padding:10px;
+		}
+		#search input:focus{
+			outline:none;
+		}
+		#categorys{
+			width:100%;
+			border:none;
+			border-radius:15px;
+			background-color:#dddddd;
+			font-size:125%;
+			padding:10px;
+			margin-top:10px;
+		}
+		#list{
+			border:none;
+			padding:4px;
+			margin:5px;
+		}
+		#list a{
+			border:none;
+			border-radius:10px;
+			background-color:#ffffff;
+			padding:4px;
+			margin:5px;
+			box-shadow: 0px 0px 5px #808080;
+		}
+	</style>
+</head>
+<body>
+    <div id="root">
+        <?php include "header.html"; ?>
+        <div id="content">
+			<div id="menu">
+				<div id="search">
+					<form action="catalog.php?search=">
+						<input type="text" placeholder="Search...">
+					</form>
+				</div>
+				<div id="categorys">
+					<span>
+						Categorys
+					</span>
+					<div id="list" style="display:;">
+							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t1'])){$test['t1']=null; $url=http_build_query($test); echo $url;} else{$test['t1']='weapon'; $url=http_build_query($test); echo $url;} ?>">Weapon</a>
+							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t2'])){$test['t2']=null; $url=http_build_query($test); echo $url;} else{$test['t2']='mob'; $url=http_build_query($test); echo $url;} ?>">Mob</a>
+							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t3'])){$test['t3']=null; $url=http_build_query($test); echo $url;} else{$test['t3']='acsesory'; $url=http_build_query($test); echo $url;} ?>">Acsesory</a>
+							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t4'])){$test['t4']=null; $url=http_build_query($test); echo $url;} else{$test['t4']='item'; $url=http_build_query($test); echo $url;} ?>">Item</a>
+							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t5'])){$test['t5']=null; $url=http_build_query($test); echo $url;} else{$test['t5']='decoration'; $url=http_build_query($test); echo $url;} ?>">Decoration</a>
+					</div>
+				</div>
+			</div>
+			<div id="catalog">
+				<?php 
+					while($card=mysqli_fetch_assoc($result))
+					{
+						?>
+							<div id="card">
+								<div id="previev">
+									<a href="download.php?f=<?php echo $card['pack']; ?>"><img src="images/<?php echo $card['image.url']; ?>"></a>
+								</div>
+								<div id="description">
+									<div id="name">
+										<a href="download.php?f=<?php echo $card['pack']; ?>"><?php echo $card['name']; ?></a>
+									</div>
+									<div id="type">
+										<span>
+											Type <?php echo $card['type']; ?>
+										</span>
+									</div>
+									<div id="stats">
+										<span id="vievs" title="vievs">
+											<?php echo $card['views']; ?>
+										</span>
+										<span>
+											|
+										</span>
+										<span id="downloads" title="downloads">
+										<?php echo $card['downloads']; ?>
+										</span>
+									</div>
+									<div id="franchise">
+										<span title="franchise">
+											<a href="#"><?php echo $card['franchise']; ?></a>
+										</span>
+									</div>
+								</div>
+							</div>
+						<?php
+					}
+				?>
+			</div>
+        </div>
+        <div id="footer">
+
+        </div>
+    </div>
+	
+</body>
+</html>
