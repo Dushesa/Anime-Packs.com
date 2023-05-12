@@ -2,6 +2,15 @@
 
 	$result = mysqli_query($induction,"SELECT * FROM mmc ORDER BY id DESC");
 
+
+	
+		if(isset($_GET['search'])){ 
+		if(preg_match("/[A-Z  | a-z]+/", $_GET['search'])){ 
+			$search=$_GET['search'];
+			$result=mysqli_query($induction,"SELECT * FROM mmc WHERE name LIKE '%".$search."%'"); 
+		}
+		} 
+	
 ?>
 <!DOCTYPE html>
 <html>
@@ -117,8 +126,8 @@
         <div id="content">
 			<div id="menu">
 				<div id="search">
-					<form action="catalog.php?search=">
-						<input type="text" placeholder="Search...">
+					<form>
+						<input type="text" name="search" placeholder="Search...">
 					</form>
 				</div>
 				<div id="categorys">
