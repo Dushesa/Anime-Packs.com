@@ -7,7 +7,7 @@
 		if(isset($_GET['search'])){ 
 		if(preg_match("/[A-Z  | a-z]+/", $_GET['search'])){ 
 			$search=$_GET['search'];
-			$result=mysqli_query($induction,"SELECT * FROM mmc WHERE name LIKE '%".$search."%'"); 
+			$result=mysqli_query($induction,"SELECT * FROM mmc WHERE name LIKE '%".$search."%' OR type LIKE '%".$search."%' OR franchise LIKE '%".$search."%'"); 
 		}
 		} 
 	
