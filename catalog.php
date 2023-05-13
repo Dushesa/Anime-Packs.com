@@ -106,17 +106,32 @@
 			margin-top:10px;
 		}
 		#list{
-			border:none;
-			padding:4px;
-			margin:5px;
+			margin: 0;
+			padding: 5px;
+    		display: grid;
+    		grid-gap: 10px;
+    		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 		}
 		#list a{
-			border:none;
-			border-radius:10px;
-			background-color:#ffffff;
-			padding:4px;
-			margin:5px;
-			box-shadow: 0px 0px 5px #808080;
+			color: #444444;
+			border-radius:5px;
+			list-style-type: none;
+  			margin: 0;
+  			padding: 5px;
+			display:inline-block;
+		}
+		#list a:hover{
+			background-color: #cccccc;
+    		transition: .25s;
+		}
+		#on{
+			background-color: #bdc5e9;
+		}
+		#on:before{
+			content: "☑ ";
+		}
+		#off:before{
+			content: "☐ ";
 		}
 	</style>
 </head>
@@ -127,19 +142,19 @@
 			<div id="menu">
 				<div id="search">
 					<form>
-						<input type="text" name="search" placeholder="Search...">
+						<input type="text" name="search" placeholder="Search..." value="<?php if(isset($_GET['search'])){echo $_GET['search'];} ?>">
 					</form>
 				</div>
-				<div id="categorys">
-					<span>
+				<div id="categorys" style="display:<?php if(isset($_GET['search'])){echo 'none';} ?>;">
+					<span id="is-on">
 						Categorys
 					</span>
 					<div id="list" style="display:;">
-							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t1'])){$test['t1']=null; $url=http_build_query($test); echo $url;} else{$test['t1']='weapon'; $url=http_build_query($test); echo $url;} ?>">Weapon</a>
-							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t2'])){$test['t2']=null; $url=http_build_query($test); echo $url;} else{$test['t2']='mob'; $url=http_build_query($test); echo $url;} ?>">Mob</a>
-							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t3'])){$test['t3']=null; $url=http_build_query($test); echo $url;} else{$test['t3']='acsesory'; $url=http_build_query($test); echo $url;} ?>">Acsesory</a>
-							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t4'])){$test['t4']=null; $url=http_build_query($test); echo $url;} else{$test['t4']='item'; $url=http_build_query($test); echo $url;} ?>">Item</a>
-							<a href="catalog.php?<?php $test=$_GET; if(isset($_GET['t5'])){$test['t5']=null; $url=http_build_query($test); echo $url;} else{$test['t5']='decoration'; $url=http_build_query($test); echo $url;} ?>">Decoration</a>
+						<a id="<?php if(isset($_GET['t1'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t1'])){$test['t1']=null; } else{$test['t1']='weapon'; } $url=http_build_query($test); echo $url; ?>">Weapon</a>
+						<a id="<?php if(isset($_GET['t2'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t2'])){$test['t2']=null; } else{$test['t2']='mobs'; } $url=http_build_query($test); echo $url; ?>">Mobs</a>
+						<a id="<?php if(isset($_GET['t3'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t3'])){$test['t3']=null; } else{$test['t3']='acsesory'; } $url=http_build_query($test); echo $url; ?>">Acsesory</a>
+						<a id="<?php if(isset($_GET['t4'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t4'])){$test['t4']=null; } else{$test['t4']='item'; } $url=http_build_query($test); echo $url; ?>">Item</a>
+						<a id="<?php if(isset($_GET['t5'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t5'])){$test['t5']=null; } else{$test['t5']='decoration'; } $url=http_build_query($test); echo $url; ?>">Decoration</a>
 					</div>
 				</div>
 			</div>
