@@ -3,6 +3,9 @@
 	$result = mysqli_query($induction,"SELECT * FROM mmc ORDER BY id DESC");
 
 
+	if(isset($_GET['t1'])){
+		echo 'lol';
+	}
 	
 		if(isset($_GET['search'])){ 
 		if(preg_match("/[A-Z  | a-z]+/", $_GET['search'])){ 
@@ -94,6 +97,7 @@
 			padding:10px;
 		}
 		#search input:focus{
+			background-color:#bbbbbb;
 			outline:none;
 		}
 		#categorys{
@@ -125,6 +129,7 @@
     		transition: .25s;
 		}
 		#on{
+			border-radius:50px;
 			background-color: #bdc5e9;
 		}
 		#on:before{
