@@ -1,58 +1,61 @@
 <?php include "db-conect.php";
 
-	$result = mysqli_query($induction,"SELECT * FROM mmc ORDER BY id DESC");
+$query = "";
+$types = array();
 
-	if(isset($_GET['t1']) || isset($_GET['t2']) || isset($_GET['t3']) || isset($_GET['t4']) || isset($_GET['t5'])){
+foreach ($_GET as $value) {
+    $query .= "type = ? OR ";
+    $types[] = $value;
+}
 
-		$t1 = null;
-		$t2 = null;
-		$t3 = null;
-		$t4 = null;
-		$t5 = null;
+$query = rtrim($query, " OR ");
 
-		if(isset($_GET['t1'])){
-			$t1="type = "."'".$_GET['t1']."'";
-			if(isset($_GET['t2']) || isset($_GET['t3']) || isset($_GET['t4']) || isset($_GET['t5']) ){
-				$t1="type = "."'".$_GET['t1']."'".' or ';
+if (!empty($query)) {
+    $query = "WHERE " . $query;
+}
+
+$stmt = $induction->prepare("SELECT * FROM mmc " . $query . " ORDER BY id DESC");
+
+if ($stmt) {
+    if (!empty($types)) {
+        $stmt->bind_param(str_repeat("s", count($types)), ...$types);
+    }
+
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    // Далее можно обрабатывать результат запроса
+} else {
+    // Обработка ошибки подготовки запроса
+}
+
+	
+	if (isset($_GET['search'])) {
+		$search = $_GET['search'];
+	
+		if (preg_match("/[A-Z  | a-z]+/", $search)) {
+			$stmt = $induction->prepare("SELECT * FROM mmc WHERE name LIKE ? OR type LIKE ? OR franchise LIKE ?");
+			
+			if ($stmt) {
+				$searchParam = '%' . $search . '%';
+				$stmt->bind_param("sss", $searchParam, $searchParam, $searchParam);
+				$stmt->execute();
+				$result = $stmt->get_result();
+				
+				// остальной код обработки результата запроса
+			} else {
+				// обработка ошибки подготовки запроса
 			}
 		}
-
-		if(isset($_GET['t2'])){
-			$t2="type = "."'".$_GET['t2']."'";
-			if(isset($_GET['t3']) || isset($_GET['t4']) || isset($_GET['t5'])){
-				$t2="type = "."'".$_GET['t2']."'".' or ';
-			}
-		}
-
-		if(isset($_GET['t3'])){
-			$t3="type = "."'".$_GET['t3']."'";
-			if(isset($_GET['t4']) || isset($_GET['t5'])){
-				$t3="type = "."'".$_GET['t3']."'".' or ';
-			}
-		}
-
-		if(isset($_GET['t4'])){
-			$t4="type = "."'".$_GET['t4']."'";
-			if(isset($_GET['t5'])){
-				$t4="type = "."'".$_GET['t4']."'".' or ';
-			}
-		}
-		
-		if(isset($_GET['t5'])){
-			$t5="type = "."'".$_GET['t5']."'";
-		}
-
-		$rez= $t1.$t2.$t3.$t4.$t5;
-
-		$result = mysqli_query($induction,"SELECT * FROM mmc WHERE ".$rez." ORDER BY id DESC");
 	}
 	
-		if(isset($_GET['search'])){ 
-		if(preg_match("/[A-Z  | a-z]+/", $_GET['search'])){ 
-			$search=$_GET['search'];
-			$result=mysqli_query($induction,"SELECT * FROM mmc WHERE name LIKE '%".$search."%' OR type LIKE '%".$search."%' OR franchise LIKE '%".$search."%'"); 
-		}
-		} 
+	$categories = array(
+		't1' => 'weapon',
+		't2' => 'mobs',
+		't3' => 'accesory',
+		't4' => 'item',
+		't5' => 'decoration'
+	);
 	
 ?>
 <!DOCTYPE html>
@@ -156,20 +159,23 @@
     		grid-gap: 10px;
     		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 		}
+		#list a:hover{
+			background-color: #cccccc;
+    		transition: .25s;
+		}
 		#list a{
+			transition: .25s;
 			color: #444444;
-			border-radius:5px;
 			list-style-type: none;
   			margin: 0;
   			padding: 5px;
 			display:inline-block;
 		}
-		#list a:hover{
-			background-color: #cccccc;
-    		transition: .25s;
+		#off{
+			border-radius:5px;
 		}
 		#on{
-			border-radius:50px;
+			border-radius:20px;
 			background-color: #bdc5e9;
 		}
 		#on:before{
@@ -195,11 +201,18 @@
 						Categorys
 					</span>
 					<div id="list" style="display:;">
-						<a id="<?php if(isset($_GET['t1'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t1'])){$test['t1']=null; } else{$test['t1']='weapon'; } $url=http_build_query($test); echo $url; ?>">Weapon</a>
-						<a id="<?php if(isset($_GET['t2'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t2'])){$test['t2']=null; } else{$test['t2']='mobs'; } $url=http_build_query($test); echo $url; ?>">Mobs</a>
-						<a id="<?php if(isset($_GET['t3'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t3'])){$test['t3']=null; } else{$test['t3']='acsesory'; } $url=http_build_query($test); echo $url; ?>">Acsesory</a>
-						<a id="<?php if(isset($_GET['t4'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t4'])){$test['t4']=null; } else{$test['t4']='item'; } $url=http_build_query($test); echo $url; ?>">Item</a>
-						<a id="<?php if(isset($_GET['t5'])){echo 'on';}else{echo 'off';} ?>" href="catalog.php?<?php $test=$_GET; if(isset($_GET['t5'])){$test['t5']=null; } else{$test['t5']='decoration'; } $url=http_build_query($test); echo $url; ?>">Decoration</a>
+					<?php foreach ($categories as $param => $value): ?>
+    					<a id="<?php echo isset($_GET[$param]) ? 'on' : 'off'; ?>" href="catalog.php?<?php
+    					    $test = $_GET;
+    					    if (isset($_GET[$param])) {
+    					        $test[$param] = null;
+    					    } else {
+    					        $test[$param] = $value;
+    					    }
+    					    $url = http_build_query($test);
+    					    echo $url;
+    					?>"><?php echo ucfirst($value); ?></a>
+						<?php endforeach; ?>
 					</div>
 				</div>
 			</div>

@@ -1,29 +1,43 @@
 <?php 
 
-if (isset($_GET["f"]))
-{   
+if (isset($_GET["f"])) {
     include "db-conect.php";
-	$sql = "SELECT * FROM mmc WHERE pack=?";
-	$stmt = $induction->prepare($sql);
-	$stmt->bind_param("s", $_GET['f']);
-	$stmt->execute();
-	$result = $stmt->get_result();
-	$res = $result->fetch_assoc();
 
-    $cnam = $res['id'];
+    $f = $_GET['f'];
+    $f = htmlspecialchars($f);
+    $f = mysqli_real_escape_string($induction, $f);
 
-    $counter = $res['views'];
-    if(isset($_COOKIE[$cnam])){
+    $sql = "SELECT * FROM mmc WHERE pack=?";
+    $stmt = $induction->prepare($sql);
+    $stmt->bind_param("s", $f);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $res = $result->fetch_assoc();
 
-    }
-    else{
-        $counter++;
-        $update = "UPDATE mmc SET views=? WHERE pack=?";
-        $upd = $induction->prepare($update);
-        $upd->bind_param("ss", $counter, $_GET['f']);
-        $upd->execute();
-        setcookie($cnam,$counter,time() + 24*60*60);
-    }
+    session_start();
+
+$cnam = $res['id'];
+$counter = $res['views'];
+
+if (!isset($_SESSION['last_update'][$cnam])) {
+    $_SESSION['last_update'][$cnam] = time();
+}
+
+$current_time = time();
+$last_update_time = $_SESSION['last_update'][$cnam];
+$time_diff = $current_time - $last_update_time;
+
+if ($time_diff >= 6 * 60 * 60) {
+    $_SESSION['last_update'][$cnam] = $current_time;
+
+    $counter = $res['views'] + 1;
+
+    $update = "UPDATE mmc SET views=? WHERE pack=?";
+    $upd = $induction->prepare($update);
+    $upd->bind_param("ss", $counter, $f);
+    $upd->execute();
+}
+
 };
 ?>
 <!DOCTYPE html>
