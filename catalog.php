@@ -2,9 +2,49 @@
 
 	$result = mysqli_query($induction,"SELECT * FROM mmc ORDER BY id DESC");
 
+	if(isset($_GET['t1']) || isset($_GET['t2']) || isset($_GET['t3']) || isset($_GET['t4']) || isset($_GET['t5'])){
 
-	if(isset($_GET['t1'])){
-		echo 'lol';
+		$t1 = null;
+		$t2 = null;
+		$t3 = null;
+		$t4 = null;
+		$t5 = null;
+
+		if(isset($_GET['t1'])){
+			$t1="type = "."'".$_GET['t1']."'";
+			if(isset($_GET['t2']) || isset($_GET['t3']) || isset($_GET['t4']) || isset($_GET['t5']) ){
+				$t1="type = "."'".$_GET['t1']."'".' or ';
+			}
+		}
+
+		if(isset($_GET['t2'])){
+			$t2="type = "."'".$_GET['t2']."'";
+			if(isset($_GET['t3']) || isset($_GET['t4']) || isset($_GET['t5'])){
+				$t2="type = "."'".$_GET['t2']."'".' or ';
+			}
+		}
+
+		if(isset($_GET['t3'])){
+			$t3="type = "."'".$_GET['t3']."'";
+			if(isset($_GET['t4']) || isset($_GET['t5'])){
+				$t3="type = "."'".$_GET['t3']."'".' or ';
+			}
+		}
+
+		if(isset($_GET['t4'])){
+			$t4="type = "."'".$_GET['t4']."'";
+			if(isset($_GET['t5'])){
+				$t4="type = "."'".$_GET['t4']."'".' or ';
+			}
+		}
+		
+		if(isset($_GET['t5'])){
+			$t5="type = "."'".$_GET['t5']."'";
+		}
+
+		$rez= $t1.$t2.$t3.$t4.$t5;
+
+		$result = mysqli_query($induction,"SELECT * FROM mmc WHERE ".$rez." ORDER BY id DESC");
 	}
 	
 		if(isset($_GET['search'])){ 
