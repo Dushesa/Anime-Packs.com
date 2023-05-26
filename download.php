@@ -1,5 +1,4 @@
 <?php 
-
 if (isset($_GET["f"])) {
     include "db-conect.php";
 
@@ -86,7 +85,8 @@ if ($time_diff >= 6 * 60 * 60) {
                     <div id="showTimer">Please wait 5 seconds...</div>
                     <div id="showSkip" style="display:none;"><a target="_blank" href="file.php?f=<?php echo $res['pack']; ?>">Download</a></div>
                 </div>
-                <div><?php echo $counter ?></div>
+                <div><?php echo $counter;?></div>
+                <div><?php echo $res['downloads']; ?></div>
             </div>
         </div>
         <div id="footer">

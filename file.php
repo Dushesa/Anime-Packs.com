@@ -1,41 +1,56 @@
 <?php 
 
-if (isset($_GET["f"]))
-{include "db-conect.php";
-	$sql = "SELECT * FROM mmc WHERE pack=?";
+$t=$_GET['f'];
+
+$file = 'packs/'.$t;
+
+session_start();
+
+function incrementDownloadCount($file) {
+    include "db-conect.php";
+	$sql = "UPDATE mmc set downloads = downloads + 1 WHERE pack=?";
 	$stmt = $induction->prepare($sql);
 	$stmt->bind_param("s", $_GET['f']);
 	$stmt->execute();
-	$result = $stmt->get_result();
-	$res = $result->fetch_assoc();
+}
+function canDownload($file)
+{
+    $sessionKey = 'last_download_time_' . $file;
+    $lastDownloadTime = isset($_SESSION[$sessionKey]) ? $_SESSION[$sessionKey] : 0;
+    $currentTime = time();
+    $sixHoursAgo = $currentTime - (6 * 60 * 60);
 
-    $cnam = $res['id'] . 'download';
-
-    $counter = $res['downloads'];
-    if(isset($_COOKIE[$cnam])){
-
+    if ($lastDownloadTime < $sixHoursAgo) {
+        return true;
     }
-    else{
-        $counter++;
-        $update = "UPDATE mmc SET downloads=? WHERE pack=?";
-        $upd = $induction->prepare($update);
-        $upd->bind_param("ss", $counter, $_GET['f']);
-        $upd->execute();
-        setcookie($cnam,$counter,time() + 24*60*60);
+
+    return false;
+}
+if (file_exists($file)) {
+    if (canDownload($file)) {
+        incrementDownloadCount($file);
+        $sessionKey = 'last_download_time_' . $file;
+        $_SESSION[$sessionKey] = time();
     }
-};
+
+    while (ob_get_level()) {
+        ob_end_clean();
+    }
+
+    header('Content-Type: application/octet-stream');
+    header('Content-Disposition: attachment; filename="' . basename($file) . '"');
+    header('Content-Length: ' . filesize($file));
+    header('X-Content-Type-Options: nosniff');
+    header('X-Download-Options: noopen');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Permitted-Cross-Domain-Policies: none');
+    header('X-XSS-Protection: 1; mode=block');
+
+
+    readfile($file);
+    exit;
+} else {
+    echo "Файл не найден.";
+}
+
 ?>
-<html>
-<head>
-
-</head>
-<body>
-    
-	<script type="text/javascript">
-       if( setTimeout(function(){document.location.href="packs/<?php echo $res['pack'] ?>"}, 1))
-       {
-        setTimeout(window.close(), 2);
-       }
-    </script>
-</body>
-</html>
