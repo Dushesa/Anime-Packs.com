@@ -73,7 +73,7 @@ if ($time_diff >= 6 * 60 * 60) {
 </head>
 <body>
     <div id="root">
-        <?php include "header.html"; ?>
+        <?php include "templates/header.html"; ?>
         <div id="content">
             <div id="video">
                 <div id="video-wrp">
@@ -89,9 +89,7 @@ if ($time_diff >= 6 * 60 * 60) {
                 <div><?php echo $res['downloads']; ?></div>
             </div>
         </div>
-        <div id="footer">
-
-        </div>
+        <?php include "templates/footer.html"; ?>
     </div>
 	<script src="timer.js"></script>
 </body>
