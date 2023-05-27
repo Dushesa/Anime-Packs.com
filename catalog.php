@@ -188,7 +188,7 @@ if ($stmt) {
 </head>
 <body>
     <div id="root">
-        <?php include "header.html"; ?>
+        <?php include "templates/header.html"; ?>
         <div id="content">
 			<div id="menu">
 				<div id="search">
@@ -257,9 +257,7 @@ if ($stmt) {
 				?>
 			</div>
         </div>
-        <div id="footer">
-
-        </div>
+		<?php include "templates/footer.html"; ?>
     </div>
 	
 </body>

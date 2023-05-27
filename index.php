@@ -1,12 +1,14 @@
 <?php 
 if (isset($_GET["f"]))
 {include "db-conect.php";
-	$sql = "SELECT * FROM mmc WHERE pack=?";
+	$sql = "SELECT * FROM mmc WHERE name = franchise";
 	$stmt = $induction->prepare($sql);
 	$stmt->bind_param("s", $_GET['f']);
 	$stmt->execute();
 	$result = $stmt->get_result();
 	$res = $result->fetch_assoc();
+
+    echo $res['name'];
 };
 ?>
 <!DOCTYPE html>
@@ -27,20 +29,11 @@ if (isset($_GET["f"]))
 </head>
 <body>
     <div id="root">
-        <?php include "header.html"; ?>
+        <?php include "templates/header.html"; ?>
         <div id="content">
-            <div id="video">
-            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/<?php if (isset($_GET["f"])){ echo $res["video.url"];} ?>?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-            </div>
-            <div id="description">
-                "ничего нет"
-            </div>
-        </div>
-        <div id="footer">
 
         </div>
+        <?php include "templates/footer.html"; ?>
     </div>
-	<script src="timer.js"></script>
-	
 </body>
 </html>
