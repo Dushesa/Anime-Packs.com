@@ -33,7 +33,7 @@ a{
     
 }
 #header{
-    background-color: #313E7C;
+    background-color: #31517c;
     padding-bottom: 0.32em;
 }
 #headerTitle {
@@ -46,25 +46,6 @@ a{
 }
 #headerTitle A {
     color: #F0F3FF; 
-    text-decoration: none;
-}
-#headerNav {
-    text-align: left; 
-    background-color: #313E7C;
-    border-width: 0px;
-    margin-left: 0px
-  }
-#headerNav A {
-    color: #F0F3FF; 
-    text-decoration: none;
-    padding-left: 1em;
-    padding-right: 1em;
-    padding-top: 0.3em;
-    padding-bottom: 0.3em;
-}
-#headerNav A:hover {
-    background-color: #6974A3;
-    transition: .25s;
     text-decoration: none;
 }
 #content{
