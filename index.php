@@ -111,6 +111,11 @@ if ($stmt) {
     		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 
 		}
+		@media screen and (max-width: 767px) {
+  #catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 		#card{
 			background-color: #dddddd;
 			border-radius:11px;
@@ -234,6 +239,30 @@ if ($stmt) {
 		#off:before{
 			content: "☐ ";
 		}
+		#pagination {
+        padding: 10px;
+    	}
+		#pagination a {
+        display: inline-block;
+        padding: 5px 10px;
+        background-color: none;
+        color: #444444;
+        text-decoration: none;
+		border-radius: 10px;
+		font-family: 'Roboto';
+    	}
+    	#pagination a:hover:not(.current-page) {
+			color: #111111;
+    	    background-color: #cccccc;
+			font-weight: bold;
+    	}
+    	#pagination .current-page {
+			font-weight: bold;
+    	    background-color: #313E7C;
+    	    color: #ffffff;
+			border-radius: 10px;
+			font-family: 'Roboto';
+    	}
 	</style>
 </head>
 <body>

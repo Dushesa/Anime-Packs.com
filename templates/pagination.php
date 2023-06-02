@@ -1,18 +1,58 @@
 <div id="pagination">
-    				<?php
-    				$queryParams = $_GET; // Получение существующих GET-параметров
-    				unset($queryParams['page']); // Удаление параметра "page" из списка параметров
+    <?php
+    $queryParams = $_GET;
+    unset($queryParams['page']);
+    $queryString = http_build_query($queryParams);
 
-    				$queryString = http_build_query($queryParams); // Создание строки запроса без параметра "page"
+    $startPage = max(1, $page - 2);
+    $endPage = min($startPage + 4, $totalPages);
 
-    				for ($i = 1; $i <= $totalPages; $i++) {
-    				    $pageLink = 'index.php?page=' . $i;
-    				    if (!empty($queryString)) {
-    				        $pageLink .= '&' . $queryString; // Добавление существующих GET-параметров к ссылке пагинации
-    				    }
-    				    ?>
-    				    <a href="<?php echo $pageLink; ?>"><?php echo $i; ?></a>
-    				<?php
-    				}
-    				?>
-				</div>
+    $showFirstButton = !in_array(1, range($startPage, $endPage));
+
+    // Кнопка возврата на самое начало
+    if ($showFirstButton) {
+        $firstPageLink = 'index.php?page=1';
+        if (!empty($queryString)) {
+            $firstPageLink .= '&' . $queryString;
+        }
+        ?>
+        <a href="<?php echo $firstPageLink; ?>"><<</a>
+    <?php
+    }
+
+    // Кнопка перехода на 1 страницу назад
+    if ($page > 1) {
+        $prevPageLink = 'index.php?page=' . ($page - 1);
+        if (!empty($queryString)) {
+            $prevPageLink .= '&' . $queryString;
+        }
+        ?>
+        <a href="<?php echo $prevPageLink; ?>"><</a>
+    <?php
+    }
+
+    for ($i = $startPage; $i <= $endPage; $i++) {
+        $pageLink = 'index.php?page=' . $i;
+        if (!empty($queryString)) {
+            $pageLink .= '&' . $queryString;
+        }
+
+        // Проверка, является ли текущая страница текущей
+        $currentPageClass = ($i == $page) ? 'current-page' : '';
+        ?>
+        <a href="<?php echo $pageLink; ?>" class="<?php echo $currentPageClass; ?>"><?php echo $i; ?></a>
+    <?php
+    }
+
+    // Кнопка перехода на 1 страницу вперед
+    if ($page < $totalPages) {
+        $nextPageLink = 'index.php?page=' . ($page + 1);
+        if (!empty($queryString)) {
+            $nextPageLink .= '&' . $queryString;
+        }
+        ?>
+        <a href="<?php echo $nextPageLink; ?>">></a>
+    <?php
+    }
+    ?>
+</div>
