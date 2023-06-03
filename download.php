@@ -2,9 +2,29 @@
 if (isset($_GET["f"])) {
     include "db-conect.php";
 
+
     $f = $_GET['f'];
     $f = htmlspecialchars($f);
     $f = mysqli_real_escape_string($induction, $f);
+
+    
+    session_start();
+    $cnam = $f;
+
+    $sessionKey = 'last_update'.$cnam;
+
+    $sixHago = time() - 6*60*60;
+    
+    if (!isset($_SESSION[$sessionKey]) || $_SESSION[$sessionKey] < strtotime('today') || $_SESSION[$sessionKey] < $sixHago) {
+
+    	$sql = "UPDATE mmc set views = views + 1 WHERE pack=?";
+    	$stmt = $induction->prepare($sql);
+    	$stmt->bind_param("s", $f);
+    	$stmt->execute();
+
+
+        $_SESSION[$sessionKey] = time();
+    }
 
     $sql = "SELECT * FROM mmc WHERE pack=?";
     $stmt = $induction->prepare($sql);
@@ -13,29 +33,6 @@ if (isset($_GET["f"])) {
     $result = $stmt->get_result();
     $res = $result->fetch_assoc();
 
-    session_start();
-
-$cnam = $res['id'];
-$counter = $res['views'];
-
-if (!isset($_SESSION['last_update'][$cnam])) {
-    $_SESSION['last_update'][$cnam] = time();
-}
-
-$current_time = time();
-$last_update_time = $_SESSION['last_update'][$cnam];
-$time_diff = $current_time - $last_update_time;
-
-if ($time_diff >= 6 * 60 * 60) {
-    $_SESSION['last_update'][$cnam] = $current_time;
-
-    $counter = $res['views'] + 1;
-
-    $update = "UPDATE mmc SET views=? WHERE pack=?";
-    $upd = $induction->prepare($update);
-    $upd->bind_param("ss", $counter, $f);
-    $upd->execute();
-}
 
 };
 ?>
@@ -85,7 +82,7 @@ if ($time_diff >= 6 * 60 * 60) {
                     <div id="showTimer">Please wait 5 seconds...</div>
                     <div id="showSkip" style="display:none;"><a target="_blank" href="file.php?f=<?php echo $res['pack']; ?>">Download</a></div>
                 </div>
-                <div><?php echo $counter;?></div>
+                <div><?php echo $res['views'];?></div>
                 <div><?php echo $res['downloads']; ?></div>
             </div>
         </div>

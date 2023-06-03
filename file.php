@@ -1,37 +1,33 @@
 <?php 
+include "db-conect.php";
 
-$t=$_GET['f'];
+$f = $_GET['f'];
+$f = htmlspecialchars($f);
+$f = mysqli_real_escape_string($induction, $f);
 
-$file = 'packs/'.$t;
+$file = 'packs/'.$f;
 
 session_start();
 
-function incrementDownloadCount($file) {
-    include "db-conect.php";
-	$sql = "UPDATE mmc set downloads = downloads + 1 WHERE pack=?";
-	$stmt = $induction->prepare($sql);
-	$stmt->bind_param("s", $_GET['f']);
-	$stmt->execute();
-}
-function canDownload($file)
-{
-    $sessionKey = 'last_download_time_' . $file;
-    $lastDownloadTime = isset($_SESSION[$sessionKey]) ? $_SESSION[$sessionKey] : 0;
-    $currentTime = time();
-    $sixHoursAgo = $currentTime - (6 * 60 * 60);
 
-    if ($lastDownloadTime < $sixHoursAgo) {
-        return true;
-    }
+$cnam = $f;
 
-    return false;
+$sessionKey = 'last_download'.$cnam;
+
+$sixHago = time() - 6*60*60;
+
+if (!isset($_SESSION[$sessionKey]) || $_SESSION[$sessionKey] < strtotime('today') || $_SESSION[$sessionKey] < $sixHago) {
+
+    $sql = "UPDATE mmc set downloads = downloads + 1 WHERE pack=?";
+    $stmt = $induction->prepare($sql);
+    $stmt->bind_param("s", $f);
+    $stmt->execute();
+
+
+    $_SESSION[$sessionKey] = time();
 }
+
 if (file_exists($file)) {
-    if (canDownload($file)) {
-        incrementDownloadCount($file);
-        $sessionKey = 'last_download_time_' . $file;
-        $_SESSION[$sessionKey] = time();
-    }
 
     while (ob_get_level()) {
         ob_end_clean();
@@ -50,7 +46,7 @@ if (file_exists($file)) {
     readfile($file);
     exit;
 } else {
-    echo "Файл не найден.";
+    echo "File not found.".$file;
 }
 
 ?>
