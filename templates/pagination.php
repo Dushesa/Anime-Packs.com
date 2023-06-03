@@ -1,3 +1,7 @@
+<?php
+if ($totalPages > 1) { // Проверка доступности пагинации
+?>
+
 <div id="pagination">
     <?php
     $queryParams = $_GET;
@@ -55,4 +59,14 @@
     <?php
     }
     ?>
+    <?php
+    $startItem = ($page - 1) * $itemsPerPage + 1;
+    $endItem = min($startItem + $itemsPerPage - 1, $totalRows);
+    ?>
+    <span class="pagination-info">
+        <?php echo "$startItem-$endItem of $totalRows"; ?>
+    </span>
 </div>
+<?php
+}
+?>

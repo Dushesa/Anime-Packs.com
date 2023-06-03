@@ -63,17 +63,28 @@ if ($stmt) {
 		$search = $_GET['search'];
 	
 		if (preg_match("/[A-Z  | a-z]+/", $search)) {
-			$stmt = $induction->prepare("SELECT * FROM mmc WHERE name LIKE ? OR type LIKE ? OR franchise LIKE ?");
+
+			//подщет количества записей в базе
+			$stmt = $induction->prepare("SELECT COUNT(*) as total FROM mmc WHERE name LIKE ? OR type LIKE ? OR franchise LIKE ? ");
+			if ($stmt) {
+			    $searchParam = '%' . $search . '%';
+				$stmt->bind_param("sss", $searchParam, $searchParam, $searchParam);
+			    
+
+			    $stmt->execute();
+			    $result = $stmt->get_result();
+			    $totalRows = $result->fetch_assoc()['total'];
+
+			    $totalPages = ceil($totalRows / $itemsPerPage);
+			}
+
+			$stmt = $induction->prepare("SELECT * FROM mmc WHERE name LIKE ? OR type LIKE ? OR franchise  LIKE ?  ORDER BY id DESC LIMIT ? OFFSET ? ");
 			
 			if ($stmt) {
 				$searchParam = '%' . $search . '%';
-				$stmt->bind_param("sss", $searchParam, $searchParam, $searchParam);
+				$stmt->bind_param("sssss", $searchParam, $searchParam, $searchParam, $itemsPerPage, $offset);
 				$stmt->execute();
 				$result = $stmt->get_result();
-				
-				// остальной код обработки результата запроса
-			} else {
-				// обработка ошибки подготовки запроса
 			}
 		}
 	}
@@ -108,14 +119,14 @@ if ($stmt) {
 		#catalog{
     		display: grid;
     		grid-gap: 10px;
-    		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    		grid-template-columns: repeat(3, 1fr);
 
 		}
-		@media screen and (max-width: 767px) {
-  #catalog {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+		@media screen and (max-width: 980px) {
+  			#catalog {
+    			grid-template-columns: repeat(2, 1fr);
+  			}
+		}
 		#card{
 			background-color: #dddddd;
 			border-radius:11px;
@@ -240,16 +251,16 @@ if ($stmt) {
 			content: "☐ ";
 		}
 		#pagination {
-        padding: 10px;
+        	padding: 10px;
     	}
 		#pagination a {
-        display: inline-block;
-        padding: 5px 10px;
-        background-color: none;
-        color: #444444;
-        text-decoration: none;
-		border-radius: 10px;
-		font-family: 'Roboto';
+        	display: inline-block;
+        	padding: 5px 10px;
+        	background-color: none;
+        	color: #444444;
+        	text-decoration: none;
+			border-radius: 10px;
+			font-family: 'Roboto';
     	}
     	#pagination a:hover:not(.current-page) {
 			color: #111111;
@@ -263,6 +274,11 @@ if ($stmt) {
 			border-radius: 10px;
 			font-family: 'Roboto';
     	}
+		.pagination-info{
+			font-family: 'Roboto';
+			float:right;
+			padding: 5px 10px;
+		}
 	</style>
 </head>
 <body>

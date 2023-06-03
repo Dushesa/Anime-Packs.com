@@ -1,5 +1,5 @@
 <?php
-$par1_ip = "127.0.0.1";
+$par1_ip = "192.168.1.110";
 $par2_name = "root";
 $par3_p = "";
 $par4_db = "packs";
