@@ -25,3 +25,22 @@ function showClose() {
 	showSkip.style.display = "block";
 
 }
+
+
+var timeLeft = 5;
+
+var timer = document.getElementById("timer");
+var countdown = document.getElementById("countdown");
+
+function updateTimer() {
+	timeLeft--;
+
+	countdown.textContent = timeLeft;
+
+	if (timeLeft === 0) {
+    	clearInterval(timer); // Останавливаем таймер
+    	document.getElementById("timer").textContent = "Таймер завершен!";
+	}
+}
+
+var timer = setInterval(updateTimer, 1000);

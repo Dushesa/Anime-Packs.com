@@ -1,6 +1,3 @@
-<?php
-if ($totalPages > 1) { // Проверка доступности пагинации
-?>
 
 <div id="pagination">
     <?php
@@ -67,6 +64,3 @@ if ($totalPages > 1) { // Проверка доступности пагинац
         <?php echo "$startItem-$endItem of $totalRows"; ?>
     </span>
 </div>
-<?php
-}
-?>

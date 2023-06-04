@@ -9,17 +9,29 @@ $page = isset($_GET['page']) ? $_GET['page'] : 1;
 // Вычислите смещение для запроса
 $offset = ($page - 1) * $itemsPerPage;
 
+
+
 $query = "";
 $types = array();
-
 foreach ($_GET as $key => $value) {
-    if ($key !== 'page') {
+	if($key=='r'){
+		$types[] = $value;
+	}
+    if ($key !== 'page' && $key !=='r') {
         $query .= "type = ? OR ";
         $types[] = $value;
     }
 }
-
 $query = rtrim($query, " OR ");
+foreach ($_GET as $key => $value) {
+	if ($key !== 'page' && $key =='r') {
+		if(!empty($query)){
+        	$query = "franchise = ? AND ($query) ";
+		}else{
+			$query .= "franchise = ?";
+		}
+    }
+}
 
 if (!empty($query)) {
     $query = "WHERE " . $query;
@@ -88,14 +100,60 @@ if ($stmt) {
 			}
 		}
 	}
+
+	$cquery = "";
+	if (isset($_GET['r'])) {
+		$cquery = "WHERE franchise = ?";
+		$ctype = $_GET['r'];
+	}
 	
-	$categories = array(
-		't1' => 'weapon',
-		't2' => 'mobs',
-		't3' => 'accesory',
-		't4' => 'item',
-		't5' => 'decoration'
-	);
+
+	$categoriesSQL = $induction->prepare("SELECT type FROM `mmc`".$cquery." GROUP BY type");
+	if (!empty($ctype)) {
+		$categoriesSQL->bind_param("s", $ctype);
+	}
+	$categoriesSQL->execute();
+	$categoriesRes = $categoriesSQL->get_result();
+	$categories = array();
+	$csort = "";
+	if ($categoriesRes->num_rows > 0) {
+		$counter = 1;
+	
+		// Чтение данных из базы и запись в массив
+		while ($row = $categoriesRes->fetch_assoc()) {
+			// Создание ключа в формате 't' + номер
+			$ckey = 't' . $counter;
+	
+			// Запись данных в массив под соответствующим ключом
+			$categories[$ckey] = $row['type'];
+	
+			$csort .= "!isset(\$_GET['$ckey']) &&";
+	
+			$counter++;
+		}
+	} else {
+		echo "Нет данных в базе.";
+	}
+	
+	$csort = rtrim($csort, " && ");
+	
+	$franchisesSQL = "SELECT franchise FROM `mmc` GROUP BY franchise";
+	$franchisesRes = $induction->query($franchisesSQL);
+	$franchises = array();
+	$fsort = "";
+	if ($franchisesRes->num_rows > 0) {
+	
+		// Чтение данных из базы и запись в массив
+		while ($row = $franchisesRes->fetch_assoc()) {
+	
+			// Запись данных в массив под соответствующим ключом
+			$franchises[] = $row['franchise'];
+	
+	
+		}
+	} else {
+		echo "Нет данных в базе.";
+	}
 	
 ?>
 <!DOCTYPE html>
@@ -208,9 +266,15 @@ if ($stmt) {
 			background-color:#bbbbbb;
 			outline:none;
 		}
+		/* #sort{
+			
+    		display: grid;
+    		grid-gap: 10px;
+    		grid-template-columns: repeat(2, 1fr);
+		} */
 		#categorys{
-			font-family: 'Roboto';
 			width:100%;
+			font-family: 'Roboto';
 			border:none;
 			border-radius:15px;
 			background-color:#dddddd;
@@ -218,12 +282,34 @@ if ($stmt) {
 			padding:10px;
 			margin-top:10px;
 		}
+		#franchises{
+			width:100%;
+			font-family: 'Roboto';
+			border:none;
+			border-radius:15px;
+			background-color:#dddddd;
+			font-size:125%;
+			padding:10px;
+			margin-top:10px;
+		}
+		#symb{
+			float:right;
+		}
+		#symbf{
+			float:right;
+		}
+		.symb-on:before{
+			content: "1";
+		}
+		.symb-off:before{
+			content: "2";
+		}
 		#list{
 			margin: 0;
 			padding: 5px;
     		display: grid;
     		grid-gap: 10px;
-    		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    		grid-template-columns: repeat(5, 1fr);
 		}
 		#list a:hover{
 			background-color: #cccccc;
@@ -235,6 +321,25 @@ if ($stmt) {
 			list-style-type: none;
   			margin: 0;
   			padding: 5px;
+			display:inline-block;
+		}
+		#listf{
+			margin: 0;
+			padding: 5px;
+    		display: grid;
+    		grid-gap: 10px;
+    		grid-template-columns: repeat(5, 1fr);
+		}
+		#listf a:hover{
+			background-color: #cccccc;
+    		transition: .25s;
+		}
+		#listf a{
+			transition: .25s;
+			color: #444444;
+			list-style-type: none;
+  			margin: 0;
+  			padding: 5px 10px ;
 			display:inline-block;
 		}
 		#off{
@@ -291,24 +396,86 @@ if ($stmt) {
 						<input type="text" name="search" placeholder="Search..." value="<?php if(isset($_GET['search'])){echo $_GET['search'];} ?>">
 					</form>
 				</div>
-				<div id="categorys" style="display:<?php if(isset($_GET['search'])){echo 'none';} ?>;">
-					<span id="is-on">
-						Categorys
-					</span>
-					<div id="list" style="display:;">
-					<?php foreach ($categories as $param => $value): ?>
-    					<a id="<?php echo isset($_GET[$param]) ? 'on' : 'off'; ?>" href="index.php?<?php
-    					    $test = $_GET;
-							unset($test['page']);
-    					    if (isset($_GET[$param])) {
-    					        $test[$param] = null;
-    					    } else {
-    					        $test[$param] = $value;
-    					    }
-    					    $url = http_build_query($test);
-    					    echo $url;
-    					?>"><?php echo ucfirst($value); ?></a>
-						<?php endforeach; ?>
+				<div id="sort">
+
+				<div id="franchises">
+						<div onclick="franchises()">
+							Franchises
+							<span id="symbf" class="<?php if (!isset($_GET['r'])) { echo 'symb-off';} else{ echo 'symb-on'; } ?>">
+
+							</span>
+						</div>
+						<div id="listf" style="display:<?php if (!isset($_GET['r'])) { echo 'none';} ?>;">
+						<?php foreach ($franchises as $param => $value): ?>
+    						<a id="<?php if (isset($_GET['r']) && $_GET['r'] == $value) {echo 'on';}else{echo 'off';} ?>" href="index.php?<?php
+    						    $test = $_GET;
+								unset($test['page']);
+    						    if (isset($_GET['r']) && $_GET['r'] == $value) {
+    						        $test['r'] = null;
+    						    } else {
+    						        $test['r'] = $value;
+    						    }
+    						    $url = http_build_query($test);
+    						    echo $url;
+    						?>"><?php echo ucfirst($value); ?></a>
+							<?php endforeach; ?>
+						</div>
+						<script>
+							function franchises(){
+								var hisof = document.getElementById('listf');
+								var symbf = document.getElementById('symbf');
+
+
+
+								if(hisof.style.display === 'none'){
+									hisof.style.display = '';
+									symbf.className ='symb-on';
+								} else{
+									hisof.style.display = 'none';
+									symbf.className ='symb-off';
+								}
+							}
+						</script>
+					</div>
+					
+					<div  id="categorys" style="display:<?php if(isset($_GET['search'])){echo 'none';} ?>;">
+						<div onclick="categoruys()">
+							Categorys
+							<span id="symb" class="symb-on">
+
+							</span>
+						</div>
+						<div id="list" style="display:<?php eval("if ($csort) { echo '';}") ?>;">
+						<?php foreach ($categories as $param => $value): ?>
+    						<a id="<?php echo isset($_GET[$param]) ? 'on' : 'off'; ?>" href="index.php?<?php
+    						    $test = $_GET;
+								unset($test['page']);
+    						    if (isset($_GET[$param])) {
+    						        $test[$param] = null;
+    						    } else {
+    						        $test[$param] = $value;
+    						    }
+    						    $url = http_build_query($test);
+    						    echo $url;
+    						?>"><?php echo ucfirst($value); ?></a>
+							<?php endforeach; ?>
+						</div>
+						<script>
+							function categoruys(){
+								var hiso = document.getElementById('list');
+								var symb = document.getElementById('symb');
+
+
+
+								if(hiso.style.display === 'none'){
+									hiso.style.display = '';
+									symb.className ='symb-on';
+								} else{
+									hiso.style.display = 'none';
+									symb.className ='symb-off';
+								}
+							}
+						</script>
 					</div>
 				</div>
 			</div>
