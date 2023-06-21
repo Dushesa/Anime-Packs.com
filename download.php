@@ -42,6 +42,7 @@ if (isset($_GET["f"])) {
     <meta charset="UTF-8">
 	<title>Download</title>
     <link rel="stylesheet" type="text/css" href="style.css">
+    <meta name="viewport" content=" user-scalable=no">
     <style>
         #video{
             max-width: 100%;
@@ -79,8 +80,8 @@ if (isset($_GET["f"])) {
             </div>
             <div id="description">
                 <div>
-                    <div id="showTimer">Please wait 5 seconds...</div>
-                    <div id="showSkip" style="display:none;"><a target="_blank" href="file.php?f=<?php echo $res['pack']; ?>">Download</a></div>
+                    <div id="timer" style="display:;">Please wait <span id="countdown">5</span> seconds...</div>
+                    <div id="download" style="display:none;"><a target="_blank" href="file.php?f=<?php echo $res['pack']; ?>">Download</a></div>
                 </div>
                 <div><?php echo $res['views'];?></div>
                 <div><?php echo $res['downloads']; ?></div>
@@ -88,6 +89,28 @@ if (isset($_GET["f"])) {
         </div>
         <?php include "templates/footer.html"; ?>
     </div>
-	<script src="timer.js"></script>
+	<script>
+
+        var timeLeft = 5;
+
+        var timer = document.getElementById("timer");
+        var countdown = document.getElementById("countdown");
+        var download = document.getElementById("download");
+
+        function updateTimer() {
+        	timeLeft--;
+
+        	countdown.textContent = timeLeft;
+
+        	if (timeLeft === 0) {
+    	        clearInterval(interval); // Останавливаем таймер
+    	        timer.style.display = "none";
+    	        download.style.display = "";
+	        }
+        }
+
+        var interval = setInterval(updateTimer, 1200);
+
+    </script>
 </body>
 </html>

@@ -5,7 +5,7 @@ $f = $_GET['f'];
 $f = htmlspecialchars($f);
 $f = mysqli_real_escape_string($induction, $f);
 
-$file = 'packs/'.$f;
+$file = 'content/packs/'.$f;
 
 session_start();
 

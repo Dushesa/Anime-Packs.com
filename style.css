@@ -45,7 +45,9 @@ a{
     line-height: 1.3em;
 }
 #headerTitle A {
-    color: #F0F3FF; 
+    background: linear-gradient(to bottom, #4F69C8, #5DC5E4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     text-decoration: none;
 }
 #content{
@@ -55,8 +57,22 @@ a{
     font-size:small; 
     text-align: right;  
     background-color: #313E7C; 
-    padding-left: 0.3em;
-    padding-right: 0.3em;
-    padding-top: 0.5em;
-    padding-bottom: 0.5em;
+    padding:10px;
+}
+#footer IMG{
+    height: 20px;
+    width: 20px;
+    margin-bottom:-5px;
+}
+#footer A{
+    padding:5px;
+    color:#F0F3FF;
+    text-decoration: none;
+    font-family: 'Roboto';
+}
+#footer A:hover{
+    color:#F0F3FF;
+    text-decoration: none;
+    background-color: #6974A3;
+    transition: .25s;
 }

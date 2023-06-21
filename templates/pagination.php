@@ -1,4 +1,3 @@
-
 <div id="pagination">
     <?php
     $queryParams = $_GET;

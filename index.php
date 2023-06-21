@@ -161,6 +161,7 @@ if ($stmt) {
 <head>
 	<title>Catalog</title>
     <link rel="stylesheet" type="text/css" href="style.css">
+	<meta name="viewport" content=" user-scalable=no">
 	<style>
 		@font-face {
     		font-family: 'Roboto';
@@ -227,35 +228,46 @@ if ($stmt) {
 			text-align:center;
 		}
 		#vievs::before{
-			font-weight:bold;
-			content: "👁";
+			content: "";
+  			background-image: url('images/Eye.png');
+  			background-size: cover;
+  			width: 20px;
+  			height: 20px;
+  			display: inline-block;
+    		margin-bottom:-5px;
 		}
 		#downloads::before{
-			font-weight:bold;
-			content: "⭳";
+			content: "";
+  			background-image: url('images/Download.png');
+  			background-size: cover;
+  			width: 20px;
+  			height: 20px;
+  			display: inline-block;
+    		margin-bottom:-5px;
 		}
 		#franchise{
 			font-family: 'Roboto';
 			text-align:right;
+		}
+		#franchise:before{
+			content: "from:";
 		}
 		#franchise a{
 			font-family: 'Roboto';
 			font-weight:bold;
 		}
 		#menu{
-			padding-right:20px;
 			padding-bottom:20px;
 		}
 		#menu form{
 			width:100%;
 			border:none;
 			border-radius:15px;
-			background-color:#dddddd;
 			font-size:125%;
 		}
 		#search input{
+			width: calc(100% - 20px);
 			font-family: 'Roboto';
-			width:100%;
 			border:none;
 			border-radius:15px;
 			background-color:#dddddd;
@@ -266,30 +278,24 @@ if ($stmt) {
 			background-color:#bbbbbb;
 			outline:none;
 		}
-		/* #sort{
-			
-    		display: grid;
-    		grid-gap: 10px;
-    		grid-template-columns: repeat(2, 1fr);
-		} */
+		#oplist{
+			padding:10px;
+		}
 		#categorys{
-			width:100%;
+    		width: 100%;
 			font-family: 'Roboto';
 			border:none;
 			border-radius:15px;
 			background-color:#dddddd;
 			font-size:125%;
-			padding:10px;
 			margin-top:10px;
 		}
 		#franchises{
-			width:100%;
 			font-family: 'Roboto';
 			border:none;
 			border-radius:15px;
 			background-color:#dddddd;
 			font-size:125%;
-			padding:10px;
 			margin-top:10px;
 		}
 		#symb{
@@ -299,10 +305,22 @@ if ($stmt) {
 			float:right;
 		}
 		.symb-on:before{
-			content: "1";
+			content: "";
+  			background-image: url('images/1.png');
+  			background-size: cover;
+  			width: 20px;
+  			height: 20px;
+  			display: inline-block;
+    		margin-bottom:-3px;
 		}
 		.symb-off:before{
-			content: "2";
+			content: "";
+  			background-image: url('images/2.png');
+  			background-size: cover;
+  			width: 20px;
+  			height: 20px;
+  			display: inline-block;
+    		margin-bottom:-3px;
 		}
 		#list{
 			margin: 0;
@@ -350,10 +368,24 @@ if ($stmt) {
 			background-color: #bdc5e9;
 		}
 		#on:before{
-			content: "☑ ";
+			content: "";
+  			background-image: url('images/on.png');
+  			background-size: cover;
+  			width: 20px;
+  			height: 20px;
+  			display: inline-block;
+    		margin-bottom:-2px;
+			margin-right:5px;
 		}
 		#off:before{
-			content: "☐ ";
+			content: "";
+  			background-image: url('images/off.png');
+  			background-size: cover;
+  			width: 20px;
+  			height: 20px;
+  			display: inline-block;
+    		margin-bottom:-2px;
+			margin-right:5px;
 		}
 		#pagination {
         	padding: 10px;
@@ -398,8 +430,8 @@ if ($stmt) {
 				</div>
 				<div id="sort">
 
-				<div id="franchises">
-						<div onclick="franchises()">
+				<div id="franchises" style="display:<?php if(isset($_GET['search'])){echo 'none';} ?>;">
+						<div id="oplist" onclick="franchises()">
 							Franchises
 							<span id="symbf" class="<?php if (!isset($_GET['r'])) { echo 'symb-off';} else{ echo 'symb-on'; } ?>">
 
@@ -439,7 +471,7 @@ if ($stmt) {
 					</div>
 					
 					<div  id="categorys" style="display:<?php if(isset($_GET['search'])){echo 'none';} ?>;">
-						<div onclick="categoruys()">
+						<div id="oplist" onclick="categoruys()">
 							Categorys
 							<span id="symb" class="symb-on">
 
@@ -487,7 +519,7 @@ if ($stmt) {
 						?>
 							<div id="card">
 								<div id="previev">
-									<a href="download.php?f=<?php echo $card['pack']; ?>"><img src="images/<?php echo $card['image.url']; ?>"></a>
+									<a href="download.php?f=<?php echo $card['pack']; ?>"><img src="content/images/<?php echo $card['image.url']; ?>"></a>
 								</div>
 								<div id="description">
 									<div id="name">
@@ -511,7 +543,7 @@ if ($stmt) {
 									</div>
 									<div id="franchise">
 										<span title="franchise">
-											from <a href="#"><?php echo $card['franchise']; ?></a>
+											<a href="index.php?r=<?php echo $card['franchise']; ?>"><?php echo $card['franchise']; ?></a>
 										</span>
 									</div>
 								</div>
