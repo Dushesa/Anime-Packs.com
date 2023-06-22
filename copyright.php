@@ -10,26 +10,45 @@ if (!isset($_SESSION['copyright'])) {
 
     $_SESSION['copyright'] = 'reed';
 }
+
+function isMobileDevice() {
+    $userAgent = $_SERVER['HTTP_USER_AGENT'];
+    $mobileKeywords = array(
+        'Mobile',
+        'Android',
+        'iPhone',
+        'iPad',
+        'Windows Phone',
+        'BlackBerry',
+        'Opera Mini',
+        'Nokia'
+    );
+
+    foreach ($mobileKeywords as $keyword) {
+        if (stripos($userAgent, $keyword) !== false) {
+            return true;
+        }
+    }
+
+    return false;
+}
 ?>
 <!DOCTYPE html>
 <html>
 <head>
 	<title>Copyright</title>
     <link rel="stylesheet" type="text/css" href="style.css">
-	<meta name="viewport" content=" user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 	<style>
-		@font-face {
-    		font-family: 'Roboto';
-    		font-weight: normal;
-    		font-style: normal;
-    		src: local('Roboto'), local('Roboto-Regular'), url('fonts/Roboto-Regular.woff') format('woff');
-		}
-		@font-face {
- 		   font-family: 'Roboto';
- 		   font-weight: bold;
-    		font-style: normal;
-    		src: local('Roboto Bold'), local('Roboto-Bold'), url('fonts/Roboto-Bold.woff') format('woff');        
-		}
+		<?php 
+
+			if (isMobileDevice()) {
+				include "templates/StylesForMobile/style.css";
+			} else {
+				include "templates/StylesForPc/style.css";
+			}
+
+		?>
         h2{
             font-family: 'Roboto';
             font-weight: bold;

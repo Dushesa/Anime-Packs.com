@@ -35,6 +35,27 @@ if (isset($_GET["f"])) {
 
 
 };
+function isMobileDevice() {
+    $userAgent = $_SERVER['HTTP_USER_AGENT'];
+    $mobileKeywords = array(
+        'Mobile',
+        'Android',
+        'iPhone',
+        'iPad',
+        'Windows Phone',
+        'BlackBerry',
+        'Opera Mini',
+        'Nokia'
+    );
+
+    foreach ($mobileKeywords as $keyword) {
+        if (stripos($userAgent, $keyword) !== false) {
+            return true;
+        }
+    }
+
+    return false;
+}
 ?>
 <!DOCTYPE html>
 <html>
@@ -42,31 +63,19 @@ if (isset($_GET["f"])) {
     <meta charset="UTF-8">
 	<title>Download</title>
     <link rel="stylesheet" type="text/css" href="style.css">
-    <meta name="viewport" content=" user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <style>
-        #video{
-            max-width: 100%;
-            margin: 0 auto 20px;
-            box-shadow: 0px 0px 20px #cccccc;
-        }
-        #video-wrp{
-            position: relative;
-            padding-top: 56.25%;
-        }
-        #video-wrp iframe{
-            width: 100%;
-            height: 100%;
-            display: block;
-            position: absolute;
-            margin: 0;
-            top: 0;
-            left: 0;
-            border: none;
-        }
-        #description{
-            padding-top: 20px;
-            text-align: center;
-        }
+		<?php 
+
+			if (isMobileDevice()) {
+				include "templates/StylesForMobile/style.css";
+				include "templates/StylesForMobile/download.css";
+			} else {
+				include "templates/StylesForPc/style.css";
+				include "templates/StylesForPc/download.css";
+			}
+
+		?>
     </style>
 </head>
 <body>

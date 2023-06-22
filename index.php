@@ -1,7 +1,33 @@
 <?php include "db-conect.php";
+function isMobileDevice() {
+	$userAgent = $_SERVER['HTTP_USER_AGENT'];
+	$mobileKeywords = array(
+		'Mobile',
+		'Android',
+		'iPhone',
+		'iPad',
+		'Windows Phone',
+		'BlackBerry',
+		'Opera Mini',
+		'Nokia'
+	);
+
+	foreach ($mobileKeywords as $keyword) {
+		if (stripos($userAgent, $keyword) !== false) {
+			return true;
+		}
+	}
+
+	return false;
+}
 
 // Установите количество элементов на странице
-$itemsPerPage = 15;
+
+if (isMobileDevice()) {
+	$itemsPerPage = 5;
+} else {
+	$itemsPerPage = 15;
+}
 
 // Получите текущую страницу из строки запроса
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
@@ -160,261 +186,47 @@ if ($stmt) {
 <html>
 <head>
 	<title>Catalog</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
-	<meta name="viewport" content=" user-scalable=no">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 	<style>
-		@font-face {
-    		font-family: 'Roboto';
-    		font-weight: normal;
-    		font-style: normal;
-    		src: local('Roboto'), local('Roboto-Regular'), url('fonts/Roboto-Regular.woff') format('woff');
-		}
-		@font-face {
- 		   font-family: 'Roboto';
- 		   font-weight: bold;
-    		font-style: normal;
-    		src: local('Roboto Bold'), local('Roboto-Bold'), url('fonts/Roboto-Bold.woff') format('woff');        
-		}
-		#catalog{
-    		display: grid;
-    		grid-gap: 10px;
-    		grid-template-columns: repeat(3, 1fr);
+		<?php 
 
-		}
-		@media screen and (max-width: 980px) {
-  			#catalog {
-    			grid-template-columns: repeat(2, 1fr);
-  			}
-		}
-		#card{
-			background-color: #dddddd;
-			border-radius:11px;
-    		box-shadow: 0px 0px 5px #808080;
-		}
-		#previev img{
-			object-fit: cover;
-            width: 100%;
-            height: 100%;
-            display: block;
-            position: absolute;
-            margin: 0;
-            top: 0;
-            left: 0;
-			border-radius:10px;
-		}
-		#previev {
-            position: relative;
-            padding-top: 56.25%;
-		}
-		#description{
-			color: #444444;
-			padding: 5px;
-			padding-bottom:10px;
-		}
-		#description a{
-			color: #444444;
-		}
-		#name{
-			font-family: 'Roboto';
-    		font-size: 125%; 
-   			font-weight:bold;
-		}
-		#type{
-			font-family: 'Roboto';
-			text-align:center;
-		}
-		#stats{
-			font-family: 'Roboto';
-			text-align:center;
-		}
-		#vievs::before{
-			content: "";
-  			background-image: url('images/Eye.png');
-  			background-size: cover;
-  			width: 20px;
-  			height: 20px;
-  			display: inline-block;
-    		margin-bottom:-5px;
-		}
-		#downloads::before{
-			content: "";
-  			background-image: url('images/Download.png');
-  			background-size: cover;
-  			width: 20px;
-  			height: 20px;
-  			display: inline-block;
-    		margin-bottom:-5px;
-		}
-		#franchise{
-			font-family: 'Roboto';
-			text-align:right;
-		}
-		#franchise:before{
-			content: "from:";
-		}
-		#franchise a{
-			font-family: 'Roboto';
-			font-weight:bold;
-		}
-		#menu{
-			padding-bottom:20px;
-		}
-		#menu form{
-			width:100%;
-			border:none;
-			border-radius:15px;
-			font-size:125%;
-		}
-		#search input{
-			width: calc(100% - 20px);
-			font-family: 'Roboto';
-			border:none;
-			border-radius:15px;
-			background-color:#dddddd;
-			font-size:125%;
-			padding:10px;
-		}
-		#search input:focus{
-			background-color:#bbbbbb;
-			outline:none;
-		}
-		#oplist{
-			padding:10px;
-		}
-		#categorys{
-    		width: 100%;
-			font-family: 'Roboto';
-			border:none;
-			border-radius:15px;
-			background-color:#dddddd;
-			font-size:125%;
-			margin-top:10px;
-		}
-		#franchises{
-			font-family: 'Roboto';
-			border:none;
-			border-radius:15px;
-			background-color:#dddddd;
-			font-size:125%;
-			margin-top:10px;
-		}
-		#symb{
-			float:right;
-		}
-		#symbf{
-			float:right;
-		}
-		.symb-on:before{
-			content: "";
-  			background-image: url('images/1.png');
-  			background-size: cover;
-  			width: 20px;
-  			height: 20px;
-  			display: inline-block;
-    		margin-bottom:-3px;
-		}
-		.symb-off:before{
-			content: "";
-  			background-image: url('images/2.png');
-  			background-size: cover;
-  			width: 20px;
-  			height: 20px;
-  			display: inline-block;
-    		margin-bottom:-3px;
-		}
-		#list{
-			margin: 0;
-			padding: 5px;
-    		display: grid;
-    		grid-gap: 10px;
-    		grid-template-columns: repeat(5, 1fr);
-		}
-		#list a:hover{
-			background-color: #cccccc;
-    		transition: .25s;
-		}
-		#list a{
-			transition: .25s;
-			color: #444444;
-			list-style-type: none;
-  			margin: 0;
-  			padding: 5px;
-			display:inline-block;
-		}
-		#listf{
-			margin: 0;
-			padding: 5px;
-    		display: grid;
-    		grid-gap: 10px;
-    		grid-template-columns: repeat(5, 1fr);
-		}
-		#listf a:hover{
-			background-color: #cccccc;
-    		transition: .25s;
-		}
-		#listf a{
-			transition: .25s;
-			color: #444444;
-			list-style-type: none;
-  			margin: 0;
-  			padding: 5px 10px ;
-			display:inline-block;
-		}
-		#off{
-			border-radius:5px;
-		}
-		#on{
-			border-radius:20px;
-			background-color: #bdc5e9;
-		}
-		#on:before{
-			content: "";
-  			background-image: url('images/on.png');
-  			background-size: cover;
-  			width: 20px;
-  			height: 20px;
-  			display: inline-block;
-    		margin-bottom:-2px;
-			margin-right:5px;
-		}
-		#off:before{
-			content: "";
-  			background-image: url('images/off.png');
-  			background-size: cover;
-  			width: 20px;
-  			height: 20px;
-  			display: inline-block;
-    		margin-bottom:-2px;
-			margin-right:5px;
-		}
+			if (isMobileDevice()) {
+				include "templates/StylesForMobile/style.css";
+				include "templates/StylesForMobile/catalog.css";
+			} else {
+				include "templates/StylesForPc/style.css";
+				include "templates/StylesForPc/catalog.css";
+			}
+
+		?>
 		#pagination {
-        	padding: 10px;
-    	}
+    		padding: 10px;
+		}
 		#pagination a {
-        	display: inline-block;
-        	padding: 5px 10px;
-        	background-color: none;
-        	color: #444444;
-        	text-decoration: none;
-			border-radius: 10px;
-			font-family: 'Roboto';
-    	}
-    	#pagination a:hover:not(.current-page) {
-			color: #111111;
-    	    background-color: #cccccc;
-			font-weight: bold;
-    	}
-    	#pagination .current-page {
-			font-weight: bold;
-    	    background-color: #313E7C;
-    	    color: #ffffff;
-			border-radius: 10px;
-			font-family: 'Roboto';
-    	}
+ 		   	display: inline-block;
+		    padding: 5px 10px;
+		    background-color: none;
+    		color: #444444;
+    		text-decoration: none;
+    		border-radius: 10px;
+    		font-family: 'Roboto';
+		}
+		#pagination a:hover:not(.current-page) {
+    		color: #111111;
+    		background-color: #cccccc;
+    		font-weight: bold;
+		}
+		#pagination .current-page {
+    		font-weight: bold;
+    		background-color: #313E7C;
+    		color: #ffffff;
+    		border-radius: 10px;
+    		font-family: 'Roboto';
+		}
 		.pagination-info{
-			font-family: 'Roboto';
-			float:right;
-			padding: 5px 10px;
+    		font-family: 'Roboto';
+    		float:right;
+    		padding: 5px 10px;
 		}
 	</style>
 </head>
@@ -430,7 +242,7 @@ if ($stmt) {
 				</div>
 				<div id="sort">
 
-				<div id="franchises" style="display:<?php if(isset($_GET['search'])){echo 'none';} ?>;">
+					<div id="franchises" style="display:<?php if(isset($_GET['search'])){echo 'none';} ?>;">
 						<div id="oplist" onclick="franchises()">
 							Franchises
 							<span id="symbf" class="<?php if (!isset($_GET['r'])) { echo 'symb-off';} else{ echo 'symb-on'; } ?>">
@@ -523,7 +335,7 @@ if ($stmt) {
 								</div>
 								<div id="description">
 									<div id="name">
-										<a href="download.php?f=<?php echo $card['pack']; ?>"><?php echo $card['name']; ?></a>
+										<a href="download.php?f=<?php echo $card['pack']; ?>"><?php echo ucfirst($card['name']); ?></a>
 									</div>
 									<div id="type">
 										<span>
@@ -543,7 +355,7 @@ if ($stmt) {
 									</div>
 									<div id="franchise">
 										<span title="franchise">
-											<a href="index.php?r=<?php echo $card['franchise']; ?>"><?php echo $card['franchise']; ?></a>
+											<a href="index.php?r=<?php echo $card['franchise']; ?>"><?php echo ucfirst($card['franchise']); ?></a>
 										</span>
 									</div>
 								</div>
