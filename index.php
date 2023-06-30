@@ -79,18 +79,30 @@ if ($stmt) {
     $totalPages = ceil($totalRows / $itemsPerPage);
 }
 
-//вывод данных с базы
+$currentDate = date("Y-m-d H:i:s");
+
+if (!empty($query)) {
+    $query .= " AND";
+}else{
+    $query = "WHERE ";
+}
+
+$query .= " publication_date <= ?";
+
+
+
+// Вывод данных из базы
 $stmt = $induction->prepare("SELECT * FROM mmc " . $query . " ORDER BY id DESC LIMIT ? OFFSET ?");
 
 if ($stmt) {
     if (!empty($types)) {
-		$typesCount = count($types);
-		$typesString = str_repeat("s", $typesCount). "ss";
-		$params = array_merge([$typesString], $types, [$itemsPerPage, $offset]);
-		$stmt->bind_param(...$params);
-	} else {
-		$stmt->bind_param("ss", $itemsPerPage, $offset);
-	}
+        $typesCount = count($types);
+        $typesString = str_repeat("s", $typesCount) . "sss";
+        $params = array_merge([$typesString], $types, [$currentDate, $itemsPerPage, $offset]);
+        $stmt->bind_param(...$params);
+    } else {
+        $stmt->bind_param("sss", $currentDate, $itemsPerPage, $offset);
+    }
 
     $stmt->execute();
     $result = $stmt->get_result();
@@ -116,11 +128,11 @@ if ($stmt) {
 			    $totalPages = ceil($totalRows / $itemsPerPage);
 			}
 
-			$stmt = $induction->prepare("SELECT * FROM mmc WHERE name LIKE ? OR type LIKE ? OR franchise  LIKE ?  ORDER BY id DESC LIMIT ? OFFSET ? ");
+			$stmt = $induction->prepare("SELECT * FROM mmc WHERE  ( name LIKE ? OR type LIKE ? OR franchise  LIKE ? ) AND publication_date <= ? ORDER BY id DESC LIMIT ? OFFSET ? ");
 			
 			if ($stmt) {
 				$searchParam = '%' . $search . '%';
-				$stmt->bind_param("sssss", $searchParam, $searchParam, $searchParam, $itemsPerPage, $offset);
+				$stmt->bind_param("ssssss", $searchParam, $searchParam, $searchParam ,$currentDate, $itemsPerPage, $offset);
 				$stmt->execute();
 				$result = $stmt->get_result();
 			}
@@ -180,7 +192,40 @@ if ($stmt) {
 	} else {
 		echo "Нет данных в базе.";
 	}
+
+	function getTimeElapsed($publicationDateTime) {
+		$currentDateTime = date("Y-m-d H:i:s");
+		$publicationTimestamp = strtotime($publicationDateTime);
+		$currentTimestamp = strtotime($currentDateTime);
+		$timeDiff = $currentTimestamp - $publicationTimestamp;
 	
+		if ($timeDiff < 60) {
+			// Если прошло менее минуты
+			$timeElapsed = $timeDiff . " seconds";
+		} elseif ($timeDiff < 3600) {
+			// Если прошло менее часа
+			$minutes = floor($timeDiff / 60);
+			$timeElapsed = $minutes . " minutes";
+		} elseif ($timeDiff < 86400) {
+			// Если прошло менее суток
+			$hours = floor($timeDiff / 3600);
+			$timeElapsed = $hours . " hours";
+		} elseif ($timeDiff < 2592000) {
+			// Если прошло менее месяца
+			$days = floor($timeDiff / 86400);
+			$timeElapsed = $days . " days";
+		} elseif ($timeDiff < 31536000) {
+			// Если прошло менее года
+			$months = floor($timeDiff / 2592000);
+			$timeElapsed = $months . " months";
+		} else {
+			// Если прошло более года
+			$years = floor($timeDiff / 31536000);
+			$timeElapsed = $years . " years";
+		}
+	
+		return $timeElapsed;
+	}
 ?>
 <!DOCTYPE html>
 <html>
@@ -353,8 +398,11 @@ if ($stmt) {
 										<?php echo $card['downloads']; ?>
 										</span>
 									</div>
-									<div id="franchise">
-										<span title="franchise">
+									<div >
+										<span>
+											<?php echo "Posted ".getTimeElapsed($card['publication_date'])." ago"; ?>
+										</span>
+										<span id="franchise" title="franchise">
 											<a href="index.php?r=<?php echo $card['franchise']; ?>"><?php echo ucfirst($card['franchise']); ?></a>
 										</span>
 									</div>

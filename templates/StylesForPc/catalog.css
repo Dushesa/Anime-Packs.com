@@ -64,6 +64,7 @@
     margin-bottom:-5px;
 }
 #franchise{
+    float:right;
     font-family: 'Roboto';
     text-align:right;
 }
