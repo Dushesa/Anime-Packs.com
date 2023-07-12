@@ -18,6 +18,37 @@
     border: none;
 }
 #description{
-    padding-top: 20px;
+    font-family: 'Roboto';
+}
+#description a{
+    text-decoration: none;
+    color: black;
+}
+#nameline{
+    display: grid;
+    grid-gap: 10px;
+    grid-template-columns: repeat(1, 1fr);
+}
+#name{
+    font-size: 200%;
+}
+#download{
+    font-size: 120%;
+    float:right;
+    padding: 10px;
+    width: calc(100%-20px);
     text-align: center;
+    border-radius: 15px;
+}
+.off{
+    background-color:#d89c19;
+}
+.on{
+    background-color: #40c71e;
+}
+.on:hover{
+    background-color: #58ce85;
+}
+#text{
+    font-weight: bold;
 }

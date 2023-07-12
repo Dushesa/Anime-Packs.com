@@ -210,10 +210,14 @@ if ($stmt) {
 			// Если прошло менее суток
 			$hours = floor($timeDiff / 3600);
 			$timeElapsed = $hours . " hours";
-		} elseif ($timeDiff < 2592000) {
-			// Если прошло менее месяца
+		} elseif ($timeDiff < 604800) {
+			// Если прошло менее недели
 			$days = floor($timeDiff / 86400);
 			$timeElapsed = $days . " days";
+		}elseif ($timeDiff < 2592000) {
+			// Если прошло менее месяца
+			$weeks = floor($timeDiff / 604800);
+			$timeElapsed = $weeks . " weeks";
 		} elseif ($timeDiff < 31536000) {
 			// Если прошло менее года
 			$months = floor($timeDiff / 2592000);
