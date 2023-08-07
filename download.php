@@ -186,7 +186,7 @@ function getTimeElapsed($publicationDateTime) {
                 
                 <div id="text">
                 <p>Inspired by anime <?php	echo $res['franchise'] ?>, I created this 3d model that changes <?php	echo $res['item'] ?> to <?php	echo $res['name'] ?>.</p>
-                <p>You need to rename <?php	echo $res['item'] ?> to <?php	echo '"'.$res['name'].'"' ?> to use it.</p>
+                <p>You need to<mark> rename <?php	echo $res['item'] ?> to <?php	echo '"'.$res['name'].'"' ?> </mark>to use it.</p>
                 <p>Optifine is required for correct operation.</p>
                 </div>
             </div>
