@@ -7,7 +7,7 @@ if (isset($_GET["f"])) {
     $f = mysqli_real_escape_string($induction, $f);
 
     
-    $sql = "SELECT * FROM mmc WHERE pack=?";
+    $sql = "SELECT * FROM packs WHERE pack=?";
     $stmt = $induction->prepare($sql);
     $stmt->bind_param("s", $f);
     $stmt->execute();
@@ -23,7 +23,7 @@ if (isset($_GET["f"])) {
     
     if (!isset($_SESSION[$sessionKey]) || $_SESSION[$sessionKey] < strtotime('today') || $_SESSION[$sessionKey] < $sixHago) {
 
-    	$sql = "UPDATE mmc set views = views + 1 WHERE pack=?";
+    	$sql = "UPDATE packs set views = views + 1 WHERE pack=?";
     	$stmt = $induction->prepare($sql);
     	$stmt->bind_param("s", $cnam);
     	$stmt->execute();
@@ -55,7 +55,7 @@ if (isset($_GET["f"])) {
 
         $octets = explode('.',$ip);
 
-        $octets[3] = 'xxx';
+        $octets[3] = 'XXX';
 
         $modIp = implode('.',$octets);
 
@@ -146,8 +146,18 @@ function getTimeElapsed($publicationDateTime) {
 <head>
     <meta charset="UTF-8">
 	<title>Download</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
+     crossorigin="anonymous"></script>
+     <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MKS20N5ZGC"></script>
+    <script>
+     window.dataLayer = window.dataLayer || [];
+     function gtag(){dataLayer.push(arguments);}
+     gtag('js', new Date());
+
+     gtag('config', 'G-MKS20N5ZGC');
+    </script>
     <style>
 		<?php 
 
@@ -180,7 +190,7 @@ function getTimeElapsed($publicationDateTime) {
                     </span>
                     <span id="download" class="off">
                         <div id="timer" style="display:;">Please wait <span id="countdown">5</span> seconds...</div>
-                        <div id="button" style="display:none;"><a target="_blank" href="file.php?f=<?php echo $res['pack']; ?>">Download</a></div>
+                        <a target="_blank" href="file.php?f=<?php echo $res['pack']; ?>"><div id="button" style="display:none;">Download</div></a>
                     </span>
                 </div>
                 

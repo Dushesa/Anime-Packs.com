@@ -66,7 +66,7 @@ if (!empty($query)) {
 
 
 //подщет количества записей в базе
-$stmt = $induction->prepare("SELECT COUNT(*) as total FROM mmc " . $query);
+$stmt = $induction->prepare("SELECT COUNT(*) as total FROM packs " . $query);
 if ($stmt) {
     if (!empty($types)) {
         $stmt->bind_param(str_repeat("s", count($types)), ...$types);
@@ -92,7 +92,7 @@ $query .= " publication_date <= ?";
 
 
 // Вывод данных из базы
-$stmt = $induction->prepare("SELECT * FROM mmc " . $query . " ORDER BY id DESC LIMIT ? OFFSET ?");
+$stmt = $induction->prepare("SELECT * FROM packs " . $query . " ORDER BY id DESC LIMIT ? OFFSET ?");
 
 if ($stmt) {
     if (!empty($types)) {
@@ -115,7 +115,7 @@ if ($stmt) {
 		if (preg_match("/[A-Z  | a-z]+/", $search)) {
 
 			//подщет количества записей в базе
-			$stmt = $induction->prepare("SELECT COUNT(*) as total FROM mmc WHERE name LIKE ? OR type LIKE ? OR franchise LIKE ? ");
+			$stmt = $induction->prepare("SELECT COUNT(*) as total FROM packs WHERE name LIKE ? OR type LIKE ? OR franchise LIKE ? ");
 			if ($stmt) {
 			    $searchParam = '%' . $search . '%';
 				$stmt->bind_param("sss", $searchParam, $searchParam, $searchParam);
@@ -128,7 +128,7 @@ if ($stmt) {
 			    $totalPages = ceil($totalRows / $itemsPerPage);
 			}
 
-			$stmt = $induction->prepare("SELECT * FROM mmc WHERE  ( name LIKE ? OR type LIKE ? OR franchise  LIKE ? ) AND publication_date <= ? ORDER BY id DESC LIMIT ? OFFSET ? ");
+			$stmt = $induction->prepare("SELECT * FROM packs WHERE  ( name LIKE ? OR type LIKE ? OR franchise  LIKE ? ) AND publication_date <= ? ORDER BY id DESC LIMIT ? OFFSET ? ");
 			
 			if ($stmt) {
 				$searchParam = '%' . $search . '%';
@@ -146,7 +146,7 @@ if ($stmt) {
 	}
 	
 
-	$categoriesSQL = $induction->prepare("SELECT type FROM `mmc`".$cquery." GROUP BY type");
+	$categoriesSQL = $induction->prepare("SELECT type FROM `packs`".$cquery." GROUP BY type");
 	if (!empty($ctype)) {
 		$categoriesSQL->bind_param("s", $ctype);
 	}
@@ -175,7 +175,7 @@ if ($stmt) {
 	
 	$csort = rtrim($csort, " && ");
 	
-	$franchisesSQL = "SELECT franchise FROM `mmc` GROUP BY franchise";
+	$franchisesSQL = "SELECT franchise FROM `packs` GROUP BY franchise";
 	$franchisesRes = $induction->query($franchisesSQL);
 	$franchises = array();
 	$fsort = "";
@@ -236,6 +236,17 @@ if ($stmt) {
 <head>
 	<title>Catalog</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
+     crossorigin="anonymous"></script>
+     <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MKS20N5ZGC"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-MKS20N5ZGC');
+    </script>
 	<style>
 		<?php 
 

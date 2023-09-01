@@ -35,8 +35,8 @@
 #download{
     font-size: 120%;
     float:right;
-    padding: 10px;
     width: calc(100%-20px);
+    height: calc(1em+20px);
     text-align: center;
     border-radius: 15px;
 }

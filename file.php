@@ -20,7 +20,7 @@ if (file_exists($file)) {
     
     if (!isset($_SESSION[$sessionKey]) || $_SESSION[$sessionKey] < strtotime('today') || $_SESSION[$sessionKey] < $sixHago) {
     
-        $sql = "UPDATE mmc set downloads = downloads + 1 WHERE pack=?";
+        $sql = "UPDATE packs set downloads = downloads + 1 WHERE pack=?";
         $stmt = $induction->prepare($sql);
         $stmt->bind_param("s", $f);
         $stmt->execute();
@@ -52,7 +52,7 @@ if (file_exists($file)) {
     
         $octets = explode('.',$ip);
 
-        $octets[3] = 'xxx';
+        $octets[3] = 'XXX';
 
         $modIp = implode('.',$octets);
 
