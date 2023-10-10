@@ -145,8 +145,9 @@ function getTimeElapsed($publicationDateTime) {
 <html>
 <head>
     <meta charset="UTF-8">
-	<title>Download</title>
+	<title>Download <?php echo ucfirst($res['name']); ?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="<?php echo strip_tags($res['description']); ?>" >
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
      crossorigin="anonymous"></script>
      <!-- Google tag (gtag.js) -->
@@ -175,16 +176,30 @@ function getTimeElapsed($publicationDateTime) {
 <body>
     <div id="root">
         <?php include "templates/header.html"; ?>
+        <div id="AD">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
+            crossorigin="anonymous"></script>
+            <!-- downloadPageTop -->
+            <ins class="adsbygoogle"
+                style="margin:10px;display:block"
+                data-ad-client="ca-pub-3448597201594127"
+                data-ad-slot="9469919699"
+                data-ad-format="horizontal"
+                data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
         <div id="content">
             <div id="video">
                 <div id="video-wrp">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/<?php if (isset($_GET["f"])){ echo $res["video.url"];} ?>?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/<?php if (isset($_GET["f"])){ echo $res["video.url"];} ?>?autoplay=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 </div>
             </div>
             <div id="description">
                 <div id="nameline">
                     <span>
-                        <div id="name"><?php echo $res['name'] ?></div>
+                        <div id="name"><?php echo ucfirst($res['name']) ?></div>
                         <div><?php echo "Posted ".getTimeElapsed($res['publication_date'])." ago"; ?></div>
                         <div><?php echo "Views ".$res['views']." | Downloads ".$res['downloads'];?></div>
                     </span>
@@ -195,11 +210,23 @@ function getTimeElapsed($publicationDateTime) {
                 </div>
                 
                 <div id="text">
-                <p>Inspired by anime <?php	echo $res['franchise'] ?>, I created this 3d model that changes <?php	echo $res['item'] ?> to <?php	echo $res['name'] ?>.</p>
-                <p>You need to<mark> rename <?php	echo $res['item'] ?> to <?php	echo '"'.$res['name'].'"' ?> </mark>to use it.</p>
-                <p>Optifine is required for correct operation.</p>
+                <p><?php echo $res['description'] ?></p>
                 </div>
             </div>
+        </div>
+        <div id="AD">
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
+            crossorigin="anonymous"></script>
+            <!-- downloadPageBottom -->
+            <ins class="adsbygoogle"
+                style="margin:10px;display:block"
+                data-ad-client="ca-pub-3448597201594127"
+                data-ad-slot="4994812047"
+                data-ad-format="rectangle, horizontal"
+                data-full-width-responsive="true"></ins>
+            <script>
+                (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
         </div>
         <?php include "templates/footer.html"; ?>
     </div>

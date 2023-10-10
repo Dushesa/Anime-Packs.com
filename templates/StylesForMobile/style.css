@@ -20,10 +20,6 @@ body{
     margin: 0;
     padding: 10px;
 }
-a{
-    color: #5168CF; 
-    text-decoration: none; 
-}
 #root{
     margin:auto;
     position: relative;
@@ -49,6 +45,18 @@ a{
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-decoration: none;
+}
+#headerMenu A{
+    padding:5px;
+    color:#F0F3FF;
+    text-decoration: none;
+    font-family: 'Roboto';
+}
+#headerMenu A:hover{
+    color:#F0F3FF;
+    text-decoration: none;
+    background-color: #6974A3;
+    transition: .25s;
 }
 #content{
     padding: 20px;

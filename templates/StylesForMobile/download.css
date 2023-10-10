@@ -20,7 +20,7 @@
 #description{
     font-family: 'Roboto';
 }
-#description a{
+#download a{
     text-decoration: none;
     color: black;
 }
@@ -40,6 +40,10 @@
     text-align: center;
     border-radius: 15px;
 }
+#download div{
+    text-align: center;
+    line-height: 40px;
+}
 .off{
     background-color:#d89c19;
 }
@@ -51,4 +55,8 @@
 }
 #text{
     font-weight: bold;
+}
+#text a{
+    text-decoration: underline;
+    color:blue;
 }

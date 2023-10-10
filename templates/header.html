@@ -1,3 +1,23 @@
 <div id="header">
+    <span title="Open menu holder" id="headerMenu" onclick="toggleMenu()"></span>
     <span title="Back to catalog" id="headerTitle"><a href="https://www.mineanimecreations.com">MineAnimeCreations</a></span>
 </div>
+<div id="siteMenu" >
+    <a href="#">News</a>
+    <a href="#">Catalog</a>
+    <a href="#">Donate</a>
+    <a href="#">LogIn</a>
+</div>
+<div id="offing" style="display: none;" onclick="toggleMenu()"></div>
+<script>
+function toggleMenu() {
+  var menu = document.getElementById("siteMenu");
+  var offing = document.getElementById("offing");
+  menu.classList.toggle('visible');
+  if (offing.style.display === "none") {
+    offing.style.display = "";
+  } else {
+    offing.style.display = "none";
+  }
+}
+</script>

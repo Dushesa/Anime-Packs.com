@@ -24,6 +24,10 @@
     text-decoration: none;
     color: black;
 }
+#discord{
+    text-decoration: underline;
+    color:blue;
+}
 #nameline{
     display: grid;
     grid-gap: 10px;

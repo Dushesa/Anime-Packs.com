@@ -1,3 +1,7 @@
+a{
+    color: #5168CF; 
+    text-decoration: none; 
+}
 #catalog{
     display: grid;
     grid-gap: 10px;
@@ -116,6 +120,9 @@
     background-color:#dddddd;
     font-size:125%;
     margin-top:10px;
+}
+#oplist:hover{
+    cursor: pointer;
 }
 #symb{
     float:right;
