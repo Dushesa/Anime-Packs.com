@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /index.php?search=*
+Disallow: /index.php?r=*
+Disallow: /index.php?t=*
+Disallow: /file.php
+
+Sistemap: https://www.mineanimecreations.com/sitemap.xml

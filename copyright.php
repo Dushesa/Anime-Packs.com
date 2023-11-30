@@ -1,27 +1,6 @@
 <?php include "db-conect.php";
 
 
-function isMobileDevice() {
-    $userAgent = $_SERVER['HTTP_USER_AGENT'];
-    $mobileKeywords = array(
-        'Mobile',
-        'Android',
-        'iPhone',
-        'iPad',
-        'Windows Phone',
-        'BlackBerry',
-        'Opera Mini',
-        'Nokia'
-    );
-
-    foreach ($mobileKeywords as $keyword) {
-        if (stripos($userAgent, $keyword) !== false) {
-            return true;
-        }
-    }
-
-    return false;
-}
 ?>
 <!DOCTYPE html>
 <html>
@@ -41,11 +20,8 @@ function isMobileDevice() {
 	<style>
 		<?php 
 
-			if (isMobileDevice()) {
-				include "templates/StylesForMobile/style.css";
-			} else {
 				include "templates/StylesForPc/style.css";
-			}
+			
 
 		?>
         h2{

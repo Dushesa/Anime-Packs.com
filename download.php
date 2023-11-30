@@ -19,7 +19,7 @@ if (isset($_GET["f"])) {
 
     $sessionKey = 'last_update'.$cnam;
 
-    $sixHago = time() - 6*60*60;
+    $sixHago = time() - (6*60*60);
     
     if (!isset($_SESSION[$sessionKey]) || $_SESSION[$sessionKey] < strtotime('today') || $_SESSION[$sessionKey] < $sixHago) {
 
@@ -28,80 +28,9 @@ if (isset($_GET["f"])) {
     	$stmt->bind_param("s", $cnam);
     	$stmt->execute();
 
-
-        if (isset($_SERVER['HTTP_REFERER'])) {
-            $previousPage = $_SERVER['HTTP_REFERER'];
-        } else {
-            $previousPage = "none";
-        }
-        
-        // Получение IP-адреса посетителя
-        $ip = $_SERVER['REMOTE_ADDR'];
-        
-        // Запрос к сервису для определения географического положения по IP-адресу
-        $url = "http://ip-api.com/json/{$ip}";
-        $response = file_get_contents($url);
-        
-        // Обработка ответа
-        $data = json_decode($response);
-        
-        // Получение региона, если информация доступна
-        $region = "";
-        $country = "";
-        if ($data->status === 'success') {
-            $region = $data->regionName;
-            $country = $data->country;
-        }
-
-        $octets = explode('.',$ip);
-
-        $octets[3] = 'XXX';
-
-        $modIp = implode('.',$octets);
-
-
-        if(isMobileDevice()){
-            $device = "mobile device";
-        }else{
-            $device = "pc";
-        }
-
-        $page=$res['pack'];
-        
-        $sql = "INSERT INTO `analystics` (`operation`,`source`,`page`, `device`, `ip`, `country`, `region`) VALUES ('view','$previousPage','$page', '$device', '$modIp', '$country', '$region')";
-        if ($induction->query($sql) === TRUE) {
-            //good
-        } else {
-            //eror
-        }
-
         $_SESSION[$sessionKey] = time();
     }
-
-    
-
 };
-function isMobileDevice() {
-    $userAgent = $_SERVER['HTTP_USER_AGENT'];
-    $mobileKeywords = array(
-        'Mobile',
-        'Android',
-        'iPhone',
-        'iPad',
-        'Windows Phone',
-        'BlackBerry',
-        'Opera Mini',
-        'Nokia'
-    );
-
-    foreach ($mobileKeywords as $keyword) {
-        if (stripos($userAgent, $keyword) !== false) {
-            return true;
-        }
-    }
-
-    return false;
-}
 
 function getTimeElapsed($publicationDateTime) {
     $currentDateTime = date("Y-m-d H:i:s");
@@ -161,15 +90,8 @@ function getTimeElapsed($publicationDateTime) {
     </script>
     <style>
 		<?php 
-
-			if (isMobileDevice()) {
-				include "templates/StylesForMobile/style.css";
-				include "templates/StylesForMobile/download.css";
-			} else {
 				include "templates/StylesForPc/style.css";
 				include "templates/StylesForPc/download.css";
-			}
-
 		?>
     </style>
 </head>
@@ -191,10 +113,17 @@ function getTimeElapsed($publicationDateTime) {
             </script>
         </div>
         <div id="content">
-            <div id="video">
-                <div id="video-wrp">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/<?php if (isset($_GET["f"])){ echo $res["video.url"];} ?>?autoplay=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                </div>
+            <div id="preview">
+                <?php 
+                    if(empty($res["video.url"])){
+                        include "templates/karusel.php";
+                    } else{ ?>
+                        <div id="video-wrp">
+                    
+                            <iframe class="video"  src="https://www.youtube.com/embed/<?php echo $res["video.url"]; ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+		              
+                        </div>
+                <?php } ?>    
             </div>
             <div id="description">
                 <div id="nameline">
@@ -244,7 +173,7 @@ function getTimeElapsed($publicationDateTime) {
         	countdown.textContent = timeLeft;
 
         	if (timeLeft === 0) {
-    	        clearInterval(interval); // Останавливаем таймер
+    	        clearInterval(interval);
     	        timer.style.display = "none";
     	        button.style.display = "";
                 download.className = "on";

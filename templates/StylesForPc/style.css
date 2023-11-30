@@ -19,11 +19,6 @@
 body{
     margin: 0;
     padding: 10px;
-    /* убираем возмежность выделять */
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
 }
 #root{
     font-family: 'Roboto';
@@ -44,8 +39,7 @@ body{
     font-family:'Oswald', arial, helvetica, sans-serif;
     font-size: 300%; 
     font-weight:bold; 
-    padding-left: 20px;
-    padding-right: 40px;
+    margin-left: 20px;
     line-height: 1.3em;
 }
 #headerTitle A {

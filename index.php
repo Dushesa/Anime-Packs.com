@@ -1,33 +1,13 @@
 <?php include "db-conect.php";
-function isMobileDevice() {
-	$userAgent = $_SERVER['HTTP_USER_AGENT'];
-	$mobileKeywords = array(
-		'Mobile',
-		'Android',
-		'iPhone',
-		'iPad',
-		'Windows Phone',
-		'BlackBerry',
-		'Opera Mini',
-		'Nokia'
-	);
 
-	foreach ($mobileKeywords as $keyword) {
-		if (stripos($userAgent, $keyword) !== false) {
-			return true;
-		}
-	}
-
-	return false;
+if (isset($_GET['fbclid'])) {
+    unset($_GET['fbclid']);
 }
 
 // Установите количество элементов на странице
 
-if (isMobileDevice()) {
-	$itemsPerPage = 5;
-} else {
 	$itemsPerPage = 15;
-}
+
 
 // Получите текущую страницу из строки запроса
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
@@ -242,6 +222,8 @@ if ($stmt) {
 <head>
 	<title>MineAnimeCreations</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+	<?php if($page > 1){ echo '<link rel="prev" href="http://www.mineanimecreations.com/index.php?page=' . ($page - 1) . '">'; } ?>
+  	<?php if($page < $totalPages){ echo '<link rel="next" href="http://www.mineanimecreations.com/index.php?page=' . ($page + 1) . '">'; } ?>
 	<meta name="description" content="MineAnimeCreations is truly a unique and innovative project that merges the world of anime and the gaming universe of Minecraft. This project is dedicated to creating high-quality 3D resource packs inspired by various anime titles, giving players the opportunity to bring their favorite anime worlds to life in Minecraft.">
 	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
      crossorigin="anonymous"></script>
@@ -257,14 +239,10 @@ if ($stmt) {
 	<style>
 		<?php 
 
-			if (isMobileDevice()) {
-				include "templates/StylesForMobile/style.css";
-				include "templates/StylesForMobile/catalog.css";
-			} else {
+			
 				include "templates/StylesForPc/style.css";
 				include "templates/StylesForPc/catalog.css";
-			}
-
+			
 		?>
 		#pagination {
     		padding: 10px;
@@ -449,7 +427,7 @@ if ($stmt) {
 						<?php
 					    if($i % 7 == 2){
 						    ?>
-						    <div id="card">
+						    <div id="AD">
 						        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
                                     crossorigin="anonymous"></script>
                                 <!-- catalogPageCard -->
