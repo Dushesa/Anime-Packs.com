@@ -220,7 +220,7 @@ if ($stmt) {
 <!DOCTYPE html>
 <html>
 <head>
-	<title>MineAnimeCreations</title>
+	<title>MineAnimeCreations - resource packs catalog<?php if($page > 1){ echo ' page '. $page; } ?></title>
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 	<?php if($page > 1){ echo '<link rel="prev" href="http://www.mineanimecreations.com/index.php?page=' . ($page - 1) . '">'; } ?>
   	<?php if($page < $totalPages){ echo '<link rel="next" href="http://www.mineanimecreations.com/index.php?page=' . ($page + 1) . '">'; } ?>
@@ -382,6 +382,9 @@ if ($stmt) {
 					</div>
 				</div>
 			</div>
+			<div>
+			    <h1>Catalog<?php if($page > 1){ echo ' page '. $page; } ?></h1>
+			</div>
 			<?php include "templates/pagination.php"; ?>
 			<div id="catalog">
 				<?php 
@@ -440,6 +443,14 @@ if ($stmt) {
                                 <script>
                                     (adsbygoogle = window.adsbygoogle || []).push({});
                                 </script>
+						    </div>
+						    <?php
+					    }
+					    
+						if($i == 4){
+						    ?>
+						    <div id="discord-banner">
+							<iframe src="https://discordapp.com/widget?id=1076832068497068143&amp;theme=dark" width="100%" height="100%" allowtransparency="true" frameborder="0"></iframe>
 						    </div>
 						    <?php
 					    }

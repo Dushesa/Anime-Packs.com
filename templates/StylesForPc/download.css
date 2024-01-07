@@ -34,7 +34,7 @@
     grid-template-columns: repeat(2, 1fr);
 }
 #name{
-    font-size: 200%;
+    font-size: 100%;
 }
 #download{
     position: absolute;

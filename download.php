@@ -74,7 +74,7 @@ function getTimeElapsed($publicationDateTime) {
 <html>
 <head>
     <meta charset="UTF-8">
-	<title>Download <?php echo ucfirst($res['name']); ?></title>
+	<title>Download <?php echo ucfirst($res['name']); ?> Minecraft Resource Pack - MineAnimeCreations</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
     <meta name="description" content="<?php echo strip_tags($res['description']); ?>" >
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
@@ -128,7 +128,7 @@ function getTimeElapsed($publicationDateTime) {
             <div id="description">
                 <div id="nameline">
                     <span>
-                        <div id="name"><?php echo ucfirst($res['name']) ?></div>
+                        <div id="name"><h1><?php echo ucfirst($res['name']) ?> Resource pack</h1></div>
                         <div><?php echo "Posted ".getTimeElapsed($res['publication_date'])." ago"; ?></div>
                         <div><?php echo "Views ".$res['views']." | Downloads ".$res['downloads'];?></div>
                     </span>
