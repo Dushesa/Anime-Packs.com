@@ -1,5 +1,3 @@
-<?php include "db-conect.php";
-?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -36,7 +34,7 @@
     <div id="root">
         <?php include "templates/header.html"; ?>
         <div id="content">
-            <h2>Privacy Policy for MineAnimeCreations.com</h2>
+            <h1>Privacy Policy for MineAnimeCreations.com</h1>
             <p>At MineAnimeCreations.com, safeguarding the privacy of our valued visitors is our top priority. This Privacy Policy outlines the kinds of personal information we gather and utilize at MineAnimeCreations.com, as well as the purposes for which it is employed.</p>
 
             <h3>Log Files</h3>

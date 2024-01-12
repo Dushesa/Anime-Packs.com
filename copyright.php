@@ -37,7 +37,7 @@
     <div id="root">
         <?php include "templates/header.html"; ?>
         <div id="content">
-            <h2>Copyright</h2>
+            <h1>Copyright</h1>
             <p>
                 All packs posted on MineAnimeCreation is Copyright © 2023-<?php echo date("Y"); ?> by Dushes and the intellectual property of the author.
                 Resourcepacks cannot be reproduced under any circumstances except for personal, private use.

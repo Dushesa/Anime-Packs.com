@@ -383,6 +383,11 @@ if ($stmt) {
 				</div>
 			</div>
 			<div>
+				<a href="commission.php">
+					<img width="100%" style="border-radius:15px;" src="images/commission.png" alt="commission banner">
+				</a>
+			</div>
+			<div>
 			    <h1>Catalog<?php if($page > 1){ echo ' page '. $page; } ?></h1>
 			</div>
 			<?php include "templates/pagination.php"; ?>
