@@ -1,0 +1,90 @@
+@use 'partials/base' as base;
+@use 'partials/pack-icons'with (
+  $star-size: 28px,      // Передаем переменную для размера иконки
+);
+@use 'partials/image-galery';
+@use "sass:color";
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: row;
+}
+
+.main-content, .sidebar {
+    padding: 5px;
+}
+
+.main-content {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+}
+
+.info-panel {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.left, .right {
+    margin: 10px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.rating{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.download {
+    transition: background-color 0.3s ease;
+    font-size: 120%;
+    padding: 10px;
+    width: 140px;
+    height: 20px;
+    text-align: center;
+    border-radius: 15px;
+    background-color: base.$accent-color;
+    text-decoration: none;
+    color: base.$title-color;
+    float: right;
+    
+    &:hover {
+        background-color: color.adjust(base.$accent-color, $lightness: -10%);
+        cursor: pointer;
+    }
+}
+
+.description {
+    padding-top: 10px;
+    border: 0;
+    border-top: 1px solid base.$dull-color;
+}
+
+@media (max-width: 1080px) {
+    .main-content, .sidebar {
+        width: 100%;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .info-panel {
+        flex-direction: column;
+    }
+
+    .download {
+        width: auto;
+    }
+}
