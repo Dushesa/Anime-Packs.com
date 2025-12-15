@@ -16,40 +16,38 @@
 
 @section('ad')
 <div class="side-container left desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- download side left -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="8479858266"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+    <div class="ad-inner">
+        <!-- download side left -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="8479858266"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 
 <div class="side-container right desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- download side right -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="4842213192"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <div class="ad-inner">
+        <!-- download side right -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="4842213192"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 @endsection
 
 @section('content')
 <div class="content-ad">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
     <!-- download main top -->
     <ins class="adsbygoogle"
          style="display:block"

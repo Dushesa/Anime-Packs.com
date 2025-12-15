@@ -2,9 +2,7 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RatingController;
-use App\Http\Controllers\ViewController;
-use App\Http\Controllers\DownloadController;
+use App\Http\Controllers\PackInteractionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,8 +14,8 @@ use App\Http\Controllers\DownloadController;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-Route::post('/submit-rating', [RatingController::class, 'store']);
+Route::post('/submit-rating', [PackInteractionController::class, 'rate']);
 
-Route::post('/track-view', [ViewController::class, 'store']);
+Route::post('/track-view', [PackInteractionController::class, 'view']);
 
-Route::post('/download', [DownloadController::class, 'store']);
+Route::post('/download', [PackInteractionController::class, 'download']);

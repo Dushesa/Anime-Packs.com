@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Pack;
 use App\Models\PageAnalyticsSummary;
 use Jenssegers\Agent\Agent;
+use Illuminate\Support\Facades\Auth;
 
 class CatalogController extends Controller
 {
@@ -17,7 +18,15 @@ class CatalogController extends Controller
         // Формируем массивы уникальных значений
         $validSections = $data->pluck('type')->unique()->values()->toArray();
         $validFranchises = $data->pluck('franchise')->unique()->values()->toArray();
-        $validCategories = $data->pluck('category')->unique()->values()->toArray();
+        $validCategories = $data->pluck('category')
+            ->flatMap(function ($cat) {
+                // Разбиваем строку на отдельные категории
+                return array_map('trim', explode(',', $cat));
+            })
+            ->unique()
+            ->values()
+            ->toArray();
+
 
 
         // Инициализируем переменные фильтров
@@ -84,6 +93,10 @@ class CatalogController extends Controller
                       ->orWhere('packs.min_desc', 'LIKE', '%' . $term . '%');
                 });
             }
+        }
+        
+        if (!Auth::check() || !Auth::user()->hasRole('admin')) {
+            $query->where('packs.status', 'posted');
         }
 
         // Пагинация

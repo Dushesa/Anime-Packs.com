@@ -3,12 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\TermsController;
-use App\Http\Controllers\PrivacyController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\CommissionController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\PackController;
-use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\LoaderController;
 use Illuminate\Support\Facades\Auth;
@@ -26,7 +24,12 @@ use Illuminate\Http\Request;
 */
 
 // ======= Админ панель =======
-Route::get('/load/pack', [LoaderController::class, 'index'])->name('pack-loader');
+Route::prefix('admin')
+    ->middleware(['admin'])
+    ->group(function () {
+        Route::get('/load/pack/form', [LoaderController::class, 'index'])->name('pack-loader');
+        Route::post('/load/pack', [LoaderController::class, 'load']);
+    });
 
 // ======= Google Auth =======
 Route::get('/login/google', [GoogleAuthController::class, 'redirect'])->name('google.login');
@@ -48,8 +51,8 @@ Route::get('/logout', function (Request $request) {
 // ======= Главные маршруты =======
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/terms-of-use', [TermsController::class, 'index'])->name('terms-of-use');
-Route::get('/privacy-policy', [PrivacyController::class, 'index'])->name('privacy-policy');
+Route::get('/terms-of-use', [LegalController::class, 'terms'])->name('terms-of-use');
+Route::get('/privacy-policy', [LegalController::class, 'privacy'])->name('privacy-policy');
 Route::get('/commission', [CommissionController::class, 'index'])->name('commission');
 
 // ======= Каталог =======
@@ -57,5 +60,10 @@ Route::get('/catalog/{param1?}/{param2?}/{param3?}/{param4?}/{param5?}', [Catalo
 
 // ======= Пакеты и загрузки =======
 Route::get('/{section}/{franchise}/{name?}/{action?}', [PackController::class, 'index'])->name('pack');
+
+Route::get('/test-demon', function () {
+    return 'OK';
+});
+
 
 

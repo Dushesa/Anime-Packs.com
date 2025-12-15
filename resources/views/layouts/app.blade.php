@@ -31,6 +31,9 @@
     <!-- Стили и шрифты -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+    @if(auth()->check() && auth()->user()->hasRole('admin'))
+        <!-- код для админа -->
+    @endif
     @yield('styles')
     
     <!-- Скрипты аналитики -->
@@ -45,6 +48,9 @@
     </script>
 
     <script async src="https://analytics.ahrefs.com/analytics.js" data-key="hEqOSlIHOL4rLu6sOW4mYQ"></script>
+    
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
+         crossorigin="anonymous"></script>
 </head>
 <body>
     <header id="header">
@@ -71,6 +77,13 @@
             
             <div class="user-action">
                 @auth
+                    
+                    @if(Auth::user()->hasRole('admin'))
+                        <a href="{{ route('pack-loader') }}">
+                            Загрузить новый ресурс пак
+                        </a>
+                    @endif
+                    
                     <button class="menu-button user-menu-button" data-menu-id="user-menu" aria-label="Open user menu" aria-haspopup="true" aria-expanded="false">
                         <img class="user-avatar" src="{{ Auth::user()->avatar }}" alt="User avatar" width="48" height="48" loading="lazy" decoding="async">
                     </button>

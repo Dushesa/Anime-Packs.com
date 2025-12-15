@@ -15,7 +15,10 @@ class SendNewPacksEmail extends Command
 
     public function handle()
     {
-        $newPacks = Pack::where('created_at', '>=', Carbon::now()->subDay())->get();
+        $newPacks = Pack::where('created_at', '>=', Carbon::now()->subDay())
+            ->where('status', 'posted')
+            ->get();
+            
         if ($newPacks->isEmpty()) {
             $this->info('Новых паков за сутки нет.');
             return;

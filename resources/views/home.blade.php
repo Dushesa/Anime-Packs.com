@@ -5,8 +5,8 @@
 @section('canonical', route('home', [], true))
 
 @section('styles')
-    <link rel="stylesheet" href="{{ mix('css/home.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="{{ mix('css/home.css') }}">
 @endsection
 
 @section('robots', 'index, follow')
@@ -15,33 +15,33 @@
 
 @section('ad')
 <div class="side-container left desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- home side left -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="7557389332"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <div class="ad-inner">
+        <!-- home side left -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="7557389332"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 
 <div class="side-container right desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- home side right -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="6619981687"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <div class="ad-inner">
+        <!-- home side right -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="6619981687"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 @endsection
 

@@ -233,9 +233,13 @@ header {
 
 .side-container {
     position: fixed;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 320px; /* или auto / 300px — по размеру рекламы */
+    top: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 320px;
+    height: 100vh;
     
     &.left {
         left: 20px; /* или right: 0 для правой стороны */
@@ -243,6 +247,11 @@ header {
     
     &.right {
         right: 20px; /* или right: 0 для правой стороны */
+    }
+    
+    .ad-inner {
+        min-width: 300px;
+        min-height: 600px;
     }
 }
 

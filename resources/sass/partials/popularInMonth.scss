@@ -6,6 +6,7 @@
     position: relative;
     user-select: none;
     z-index: 10;
+    margin-bottom: 30px;
 
     .swiper-container {
         height: 100%;
@@ -15,54 +16,52 @@
         position: relative;
         background-color: base.$background-overlay;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .swiper-slide {
-        display: flex;
-    }
-
-    .title {
-        color: base.$title-color;
-        padding-left: 20px;
-        font-size: 32px;
-        margin: 20px 0;
-    }
-
-    .description {
-        padding: 0 20px;
-        line-height: 1.5;
-        color: base.$main-color;
-    }
-
-    a {
-        display: flex;
-        text-decoration: none;
-    }
-
-    .preview {
-        width: 70%;
-
-        img {
-            width: 100%;
-            height: auto;
-        }
-    }
-
-    .info {
-        width: 30%;
-    }
-
-    .thumbnails {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr); /* 2 колонки */
-        grid-template-rows: repeat(2, auto); /* 2 строки */
-    }
-
-    .thumbnail-wrapper {
-        padding: 5px;
-
-        img {
-            width: 100%;
+        
+        
+        .swiper-slide {
+            display: flex;
+            
+            
+            .preview {
+                width: 70%;
+        
+                img {
+                    width: 100%;
+                    height: auto;
+                    display: block;
+                }
+            }
+            
+            .info {
+                width: 30%;
+                
+                .title {
+                    color: base.$title-color;
+                    padding-left: 20px;
+                    font-size: 32px;
+                    margin: 20px 0;
+                }
+                
+                .thumbnails {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+                    grid-template-rows: repeat(2, auto); /* 2 строки */
+                    
+                    .thumbnail-wrapper {
+                        padding: 5px;
+                        
+                        img {
+                            width: 100%;
+                        }
+                    }
+                }
+                
+                .description {
+                    padding: 0 20px;
+                    line-height: 1.5;
+                    color: base.$main-color;
+                }
+            }
         }
     }
 
@@ -136,23 +135,49 @@
             }
         }
     }
+    
+    .swiper-pagination {
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        
+        .swiper-pagination-bullet {
+            height: 12px;
+            width: 18px;
+            margin: 6px;
+            border-radius: 3px;
+            opacity: 1;
+            background: none;
+            background-color: base.$dull-color;
+            
+            &.swiper-pagination-bullet-active {
+                background-color: base.$accent-color;
+            }
+        }
+    }
 
     /* Медиазапросы */
     @media (max-width: 767px) {
-        .swiper-button {
-            display: none;
+        .swiper-container {
+            .swiper-slide {
+                flex-direction: column;
+                
+                .preview,
+                .info {
+                    width: 100%;
+                }
+                
+                .info {
+                    
+                    .thumbnails {
+                        display: none;
+                    }
+                }
+            }
         }
-
-        .swiper-slide {
-            flex-direction: column;
-        }
-
-        .preview,
-        .info {
-            width: 100%;
-        }
-
-        .thumbnails {
+        
+        .swiper-button{
             display: none;
         }
     }

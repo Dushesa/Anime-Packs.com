@@ -1,8 +1,9 @@
-<div class="ad">
+<div class="support-banner">
     
 </div>
 
 <div class="recommendations">
+    <h2>Other Packs</h2>
     @foreach($recommendations as $index => $rec)
     <a href="{{ url($rec->page_url) }}">
         <div class="card">

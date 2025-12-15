@@ -52,7 +52,7 @@ class PackController extends Controller
         } else {
             
             $franchiseCount = Pack::where('franchise', $item->franchise)->count();
-
+            
             $recommendations = Pack::query()
                 ->leftJoin('page_analytics_summary', 'packs.page_url', '=', 'page_analytics_summary.page_url')
                 ->where('packs.page_url', '!=', $item->page_url)
@@ -77,10 +77,29 @@ class PackController extends Controller
                 ->orderByDesc('downloads')
                 ->limit(6)
                 ->get();
-
-
             
-            return view('pack', ['item' => $item, 'name' => $name, 'userId' => $userId, 'fileUrl' => $fileUrl, 'recommendations' => $recommendations]);
+            if ($item->franchise == ($name ?: $franchise)) {
+                if ($item->franchise == ($name ?: $franchise)) {
+                    $includes = Pack::query()
+                        ->select(['items'])
+                        ->where('franchise', $franchise)
+                        ->where('status', 'posted')
+                        ->whereNotNull('items')
+                        ->where('items', '!=', '')
+                        ->orderBy('updated_at', 'desc')
+                        ->pluck('items') // получим только значения поля item
+                        ->map(function ($item) {
+                            return is_array($item) ? $item : json_decode($item, true);
+                        })
+                        ->flatten(1) // объединит все массивы в один
+                        ->values()
+                        ->all(); // получим обычный массив
+                }
+            }
+            
+            $item['items'] = json_decode($item['items'], true);
+            
+            return view('pack', ['item' => $item, 'name' => $name, 'userId' => $userId, 'fileUrl' => $fileUrl, 'recommendations' => $recommendations, 'includes' => $includes ?? null]);
         }
     }
 }

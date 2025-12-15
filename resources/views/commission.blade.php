@@ -10,8 +10,10 @@
 
 @section('robots', 'index, follow')
 
+@section('meta-description', 'Commission custom anime-style 3D Minecraft models — items, mobs, and more, fully optimized and ready for your world.')
+
 @section('content')
-    <h2>Commission a Custom Anime-Themed Minecraft Model</h2>
+    <h1>Commission a Custom Anime-Themed Minecraft Model</h1>
     <p>Looking for a unique 3D item or mob that fits perfectly into your anime-inspired Minecraft world? I offer professional modeling services tailored specifically for Minecraft, with full support for resource packs.</p>
 
     <h3>Services Offered</h3>
@@ -58,8 +60,8 @@
     <h3>Contact</h3>
     <p>Ready to start your custom model?</p>
     <ul>
-        <li>📸 Instagram: <a href="https://instagram.com/anime_packs_official" target="_blank">@anime_packs_official</a></li>
-        <li>💬 Discord: <strong>_dushes_</strong> — or <a href="https://discord.gg/YOUR_SERVER_LINK" target="_blank">join the community server</a></li>
+        <li>X: <a href="https://x.com/AndrewManusha">Andrew Manusha</a> </li>
+        <li>Discord: <strong>_dushes_</strong> — or <a href="https://discord.gg/YOUR_SERVER_LINK" target="_blank">join the community server</a></li>
     </ul>
 
     <p>Have a question or want to discuss your idea? Don’t hesitate to reach out. I’m always excited to work with fellow fans and creators!</p>

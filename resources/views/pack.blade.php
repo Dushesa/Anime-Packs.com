@@ -9,8 +9,8 @@
 ], true))
 
 @section('styles')
-    <link rel="stylesheet" href="{{ mix('css/pack.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="{{ mix('css/pack.css') }}">
 @endsection
 
 @section('robots', 'index, follow')
@@ -23,33 +23,33 @@
 
 @section('ad')
 <div class="side-container left desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- pack side left -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="3802246654"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <div class="ad-inner">
+        <!-- pack side left -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="3802246654"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 
 <div class="side-container right desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- pack side right -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="4273019941"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <div class="ad-inner">
+        <!-- pack side right -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="4273019941"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 @endsection
 
@@ -80,6 +80,7 @@
             
             <div class="right">
                 <div class="rating">
+                    Give a star!)
 				    <div class="stars" title="{{ $item->rating }}/5 stars">
 				        {!! renderStars($item->rating, true) !!}
 				    </div>
@@ -92,7 +93,81 @@
         </div>
         
         <div class="description">
-            <p>{!! $item->description !!}</p>
+            {!! $item->description !!}
+            
+            <h3>How to Use</h3>
+            <p>Rename the corresponding standard Minecraft item on an anvil to the exact name from the resource pack to change its appearance.<br>
+            Place the resource pack archive into the <code>.minecraft/resourcepacks</code> folder and activate it in the game settings.</p>
+            
+            <h3>Item Replacement List</h3>
+            <div class="name-list {{ ($includes && count($includes) > 5) ? 'small' : '' }}">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Target Item</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if($includes)
+                            @php
+                                $count = count($includes);
+                                $i = 0;
+                            @endphp
+                            
+                            @while ($i < $count)
+                                @php
+                                    $current = $includes[$i];
+                                    $rowspan = 1;
+                                    
+                                    while ($i + $rowspan < $count && $includes[$i + $rowspan]['item'] === $current['item']) {
+                                        $rowspan++;
+                                    }
+                                @endphp
+                                
+                                @for ($j = 0; $j < $rowspan; $j++)
+                                    <tr>
+                                        <td class="copy-item">
+                                            {{ Str::ucfirst(Str::of($includes[$i + $j]['name'])->replace('_', ' ')->remove('.zip')->lower()) }}
+                                        </td>
+                                        
+                                        @if ($j === 0)
+                                            <td rowspan="{{ $rowspan }}">
+                                                {{ ucwords($current['item']) }}
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endfor
+                                
+                                @php $i += $rowspan; @endphp
+                            @endwhile
+                        @else
+                            @foreach ($item['items'] as $subitem)
+                                <tr>
+                                    <td class="copy-item">
+                                        {{ Str::ucfirst(Str::of($subitem['name'])->replace('_', ' ')->remove('.zip')->lower()) }}
+                                    </td>
+                                    <td>
+                                        {{ ucwords($subitem['item']) }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+                
+            @if($includes && count($includes) > 5)
+                <button class="toggle-name-list">
+                    Show all
+                </button>
+            @endif
+            
+            <h3>Dependencies</h3>
+            <p>Requires one of the following mods: CIT Resewn (recommended) or OptiFine (stability not guaranteed).</p>
+            
+            <h3>Compatibility</h3>
+            <p>Works with the latest Minecraft version supported by CIT Resewn. Use on earlier game versions is not supported and may cause errors.</p>
         </div>
     </div>
     
@@ -163,8 +238,6 @@
         return id;
     }
 
-    
-    
     function sendRating(value) {
         fetch('/api/submit-rating', {
             method: 'POST',
@@ -187,6 +260,29 @@
         })
         .catch(error => console.error('Ошибка при отправке оценки:', error.message));
     }
+    
+    function toggleNameList() {
+        const list = document.querySelector('.name-list');
+        const button = document.querySelector('.toggle-name-list');
+
+        list.classList.toggle('small');
+        button.textContent = list.classList.contains('small') ? 'Show all' : 'Hide';
+    }
+
+    document.querySelector('.toggle-name-list')?.addEventListener('click', toggleNameList);
+    
+    document.querySelectorAll('.copy-item').forEach(el => {
+      el.addEventListener('click', () => {
+        navigator.clipboard.writeText(el.textContent.trim())
+          .then(() => {
+            el.classList.add('copied');
+    
+            setTimeout(() => {
+              el.classList.remove('copied');
+            }, 100); // 1 секунда
+          });
+      });
+    });
 
     function showModal() {
         if (document.querySelector('.modal')) return; // Чтобы не создавать дубли

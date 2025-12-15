@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Terms of use' )
+
 @section('content')
   <h2>Terms of Use</h2>
   <p><em>Last updated: June 2025</em></p>

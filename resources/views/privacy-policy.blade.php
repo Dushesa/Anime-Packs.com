@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Privacy policy' )
+
 @section('content')
   <h1>Privacy Policy for Anime Packs</h1>
   <p><strong>Effective Date:</strong> June 14, 2025</p>

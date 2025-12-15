@@ -41,33 +41,33 @@
 
 @section('ad')
 <div class="side-container left desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- catalog side left -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="4100795409"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <div class="ad-inner">
+        <!-- catalog side left -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="4100795409"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 
 <div class="side-container right desktop-only">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3448597201594127"
-         crossorigin="anonymous"></script>
-    <!-- catalog side right -->
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-3448597201594127"
-         data-ad-slot="1182718526"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
+    <div class="ad-inner">
+        <!-- catalog side right -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-3448597201594127"
+             data-ad-slot="1182718526"
+             data-ad-format="vertical"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 </div>
 @endsection
 
@@ -113,7 +113,7 @@
 				    </div>
 				<div class="dropdown-menu">
 				@foreach($franchises as $item)
-                    <a class="dropdown-item {{ $franchise == $item ? 'on' : 'off' }}" href="{{ url('/catalog' . ($section ? '/' . $section : '') . ($franchise == $item ? '' : '/' . $item) . ($category ? '/category-' . implode('-', array_map(fn($cat) => $cat, $category)) : '')) }}#title">
+                    <a class="dropdown-item {{ $franchise == $item ? 'on' : 'off' }}" href="{{ url('/catalog' . ($section ? '/' . $section : '') . ($franchise == $item ? '' : '/' . $item) . ($category ? '/category-' . implode('-', array_map(fn($cat) => $cat, $category)) : '')) }}">
                         <div class="dropdown-item-icon {{ $franchise == $item ? 'on' : 'off' }} circle"></div>{{ ucfirst(str_replace('-', ' ', $item)) }}
                     </a>
                 @endforeach
@@ -138,7 +138,7 @@
                         $NewCategoryString = implode('-', $NewCategory);
                         $url = url('/catalog' . ($section ? '/' . $section : '') . ($franchise ? '/' . $franchise : '') . ($NewCategoryString ? '/category-' . $NewCategoryString : ''));
                     @endphp
-                    <a class="dropdown-item {{ in_array($item, $category) ? 'on' : 'off' }}" href="{{ $url }}#title">
+                    <a class="dropdown-item {{ in_array($item, $category) ? 'on' : 'off' }}" href="{{ $url }}">
                         <div class="dropdown-item-icon {{ in_array($item, $category) ? 'on' : 'off' }}"></div>{{ ucfirst(str_replace('-', ' ', $item)) }}
                     </a>
                 @endforeach
@@ -168,7 +168,7 @@
                             <a href="{{ url('/catalog/' . ($section ? $section . '/' : '') . $item->franchise) }}">{{ $item->franchise }}</a>
                             <span> | </span>
                             @foreach (explode(', ', $item->category) as $tag)
-                            <a href="{{ url('/catalog/' . ($section ? $section . '/' : '') . $tag) }}">{{ $tag }}</a>
+                            <a href="{{ url('/catalog/' . ($section ? $section . '/' : '') . 'category-' . $tag) }}">{{ $tag }}</a>
                             @if (!$loop->last)
                             <span> | </span>
                             @endif
