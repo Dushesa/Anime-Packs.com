@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
     @if(auth()->check() && auth()->user()->hasRole('admin'))
         <!-- код для админа -->
+        <!-- дарова пупс -->
     @endif
     @yield('styles')
     
