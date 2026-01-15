@@ -16,5 +16,5 @@ class FPService extends Command
         $service->process($franchise);
 
         $this->info('Франшизные паки обновлены');
-    }
+    }cfrf
 }
